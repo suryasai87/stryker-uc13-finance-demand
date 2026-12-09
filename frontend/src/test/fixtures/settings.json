@@ -1,0 +1,23 @@
+{
+ "source": "app",
+ "data": {
+  "app": "stryker-uc13-finance-demand",
+  "catalog": "serverless_stable_bico5u_catalog",
+  "schema": "stryker_uc13_finance_demand",
+  "volume": "/Volumes/serverless_stable_bico5u_catalog/stryker_uc13_finance_demand/stryker_uc13_finance_demand_files",
+  "warehouse_id": "",
+  "publish_job_id": "",
+  "lakebase_endpoint": "projects/stryker-demo/branches/production/endpoints/primary",
+  "pg_schema": "stryker_uc13_finance_demand",
+  "smtp": false,
+  "teams": false,
+  "lakebase_ready": true,
+  "startup_error": null,
+  "demo_calendar": {
+   "fiscal_year": 2026,
+   "latest_erp_actual": "2026-09",
+   "baseline_published": "2026-08",
+   "demo_period": "2026-09"
+  }
+ }
+}

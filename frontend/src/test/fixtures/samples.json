@@ -1,0 +1,40 @@
+{
+ "source": "app",
+ "data": [
+  {
+   "name": "FY26_P07_Finance_Pack_v1.xlsx",
+   "period": "2026-07",
+   "variant": "clean",
+   "description": "July pack (clean, historical).",
+   "bytes": 11381
+  },
+  {
+   "name": "FY26_P08_Finance_Pack_v1.xlsx",
+   "period": "2026-08",
+   "variant": "p08_v1",
+   "description": "August pack v1 (historical) - used a header that is still awaiting approval.",
+   "bytes": 11077
+  },
+  {
+   "name": "FY26_P08_Finance_Pack_v2.xlsx",
+   "period": "2026-08",
+   "variant": "clean",
+   "description": "August pack (clean) - the baseline that is already published.",
+   "bytes": 11067
+  },
+  {
+   "name": "FY26_P09_Finance_Pack_v1.xlsx",
+   "period": "2026-09",
+   "variant": "issues",
+   "description": "September pack as first submitted: renamed header, #REF! value, missing column, new franchise name (fails).",
+   "bytes": 11066
+  },
+  {
+   "name": "FY26_P09_Finance_Pack_v2_corrected.xlsx",
+   "period": "2026-09",
+   "variant": "corrected",
+   "description": "September pack resubmitted after Finance corrected the issues (passes once the header alias is approved).",
+   "bytes": 10729
+  }
+ ]
+}

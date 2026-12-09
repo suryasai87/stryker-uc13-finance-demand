@@ -1,0 +1,33 @@
+[0] identity suryasai.turaga@databricks.com roles=['REPORTING_ADMIN'] bootstrap_admin=True
+[0] before: KPI published_period=2026-08, source=warehouse
+[1] uploaded FY26_P09_Finance_Pack_v1.xlsx -> FIN-2026-09-V1 VALIDATION_FAILED, 4 blocking / 11 findings
+      Actuals          | Unrecognized column header   | expected: Net Sales USD                                    | received: Net Revenue USD | CRITICAL
+      Budget           | Invalid financial value      | expected: Numeric value                                    | received: #REF! | CRITICAL
+      Projection       | Missing mandatory column     | expected: Reporting Month                                  | received: Column not found | CRITICAL
+      Finance Summary  | Unmapped value               | expected: Approved franchise name (MedSurg & Neurotechnolo | received: Ortho & Spine | HIGH
+[1] feedback in outbox: 2 message(s): TEAMS to FINANCE_SUBMITTER (no members assigned) '[Action required] 2026-09 finance pack FY26_P09_Finance_Pack_v1.xlsx: 4 blocking issue(s)' [SIMULATED]; EMAIL to suryasai.turaga@databricks.com '[Action required] 2026-09 finance pack FY26_P09_Finance_Pack_v1.xlsx: 4 blocking issue(s)' [SIMULATED]
+[2] demand planner approving -> HTTP 403 (Role 'Demand planner' may not: Approve / override / reject mappings)
+[2] mapping owner: APPROVED #169 'Net Revenue USD' -> 'Net Sales USD'; REJECTED #170 'Ortho & Spine'
+[3] uploaded FY26_P09_Finance_Pack_v2_corrected.xlsx -> FIN-2026-09-V2 PUBLISHING, 0 blocking; run 548852278014516
+[3] Header 'Net Revenue USD' recognised as 'Net Sales USD' through an approved alias.
+[3] FIN-2026-09-V1 -> SUPERSEDED (superseded_by FIN-2026-09-V2); its issues now: ['RESOLVED']
+[4] publish run 548852278014516 SUCCEEDED after 127s: Published finance period 2026-09 (FIN-2026-09-V2 v2); 8 gold tables refreshed; 15/15 checks passed.
+[4] stages: cleanse=PASSED format=PASS mapping=PASS dq=PASS publish=SUCCEEDED
+[5] KPI: published_period 2026-08 -> 2026-09; Sep MTD sales 135,548,091.32 vs budget 138,731,773.98 (-2.29%); source=warehouse
+[5] Demand vs Financial: finance validated through 2026-09; FY outlook 1,634,102,057.57 vs projection 1,636,089,565.90 (-0.12%)
+[5] DQ run 548852278014516: {'pass': 15, 'warn': 0, 'fail': 0}
+[5] Waterfall L1 -> L0 (reconciles=True, residual 0.00):
+      Starting demand plan             1,647,583,212.45   (+1,647.6M)
+      Actualization impact                -4,712,330.18   (-4.7M)
+      Base business revision              -8,983,402.61   (-9.0M)
+      NPI revision                           214,577.91   (+0.2M)
+      Other planning adjustments                   0.00   (+0.0M)
+      Ending demand plan               1,634,102,057.57   (+1,634.1M)
+[5] Adjustments L0/Q4/MedSurg: without 109,738,415.27 + adjustments 6,891,204.66 = with 116,629,619.93 (reconciles=True)
+[5] completion notifications: TEAMS '[Published] FY26 P09 analytics refreshed' [SIMULATED]; EMAIL '[Published] 2026-09 finance data is validated and available for reporting' [SIMULATED]
+[6] planner certified 5 dataset(s); readiness: READY for 2026-09 (reasons=[], notes=['1 mapping proposal(s) awaiting the mapping owner (oldest 6.0 days)'])
+[7] Lakebase submission rows: FIN-2026-09-V1 SUPERSEDED dq=NOT_RUN run=None; FIN-2026-09-V2 PUBLISHED dq=PASS run=548852278014516
+[7] Lakebase mapping_change: #169 PROPOSE by validation engine (FIN-2026-09-V1); #170 PROPOSE by validation engine (FIN-2026-09-V1); #169 APPROVE by suryasai.turaga@databricks.com; #170 REJECT by suryasai.turaga@databricks.com
+[7] Lakebase events FIN-2026-09-V2: RECEIVED:DONE -> RECEIVED:RETAINED -> CLEANSING:PASSED -> FORMAT:PASS -> MAPPING:PASS -> PUBLISH:RUNNING -> DQ:PASS -> PUBLISH:SUCCEEDED
+[7] UC ops_publish_runs: 548852278014516 | SUCCEEDED | 2026-09 | 15 | 0
+[7] UC silver_fin_actuals_fy2026 Sep rows/sum: 6 | 135548091.32

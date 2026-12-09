@@ -1,0 +1,75 @@
+{
+ "source": "lakebase",
+ "data": [
+  {
+   "change_id": 5,
+   "mapping_id": 85,
+   "at": "2026-12-09T09:13:12.509574+00:00",
+   "actor": "validation engine (FIN-2026-09-V1)",
+   "action": "PROPOSE",
+   "before": null,
+   "after": {
+    "mapping_type": "FRANCHISE",
+    "source_value": "Ortho & Spine",
+    "canonical_value": "Orthopaedics",
+    "confidence": 0.68
+   },
+   "reason": "Unmapped franchise on 'Finance Summary' (Franchise)"
+  },
+  {
+   "change_id": 4,
+   "mapping_id": 84,
+   "at": "2026-12-09T09:13:12.509499+00:00",
+   "actor": "validation engine (FIN-2026-09-V1)",
+   "action": "PROPOSE",
+   "before": null,
+   "after": {
+    "mapping_type": "HEADER",
+    "source_value": "Net Revenue USD",
+    "canonical_value": "Net Sales USD",
+    "confidence": 0.53
+   },
+   "reason": "Unrecognized column header on 'Actuals' (Net Revenue USD)"
+  },
+  {
+   "change_id": 3,
+   "mapping_id": 83,
+   "at": "2026-12-03T09:13:12.383452+00:00",
+   "actor": "validation engine (FIN-2026-08-V1)",
+   "action": "PROPOSE",
+   "before": null,
+   "after": {
+    "source_value": "Cost-to-Serve USD",
+    "canonical_value": "CTS USD",
+    "confidence": 0.84
+   },
+   "reason": "Header not in the approved mapping (FY26 P08 v1)"
+  },
+  {
+   "change_id": 2,
+   "mapping_id": 72,
+   "at": "2026-08-11T09:13:12.383452+00:00",
+   "actor": "Mapping governance board (seed persona)",
+   "action": "APPROVE",
+   "before": null,
+   "after": {
+    "source_value": "Surgical Instruments",
+    "canonical_value": "Instruments"
+   },
+   "reason": "BU renamed in FY25; Anaplan budget still uses the historical name"
+  },
+  {
+   "change_id": 1,
+   "mapping_id": null,
+   "at": "2026-01-05T09:13:12.383452+00:00",
+   "actor": "Mapping governance board (seed persona)",
+   "action": "SEED",
+   "before": null,
+   "after": {
+    "entries": 82
+   },
+   "reason": "Go-live reference load of approved mappings"
+  }
+ ],
+ "note": null
+}

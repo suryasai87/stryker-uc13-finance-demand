@@ -1,0 +1,245 @@
+{
+ "source": "lakebase",
+ "data": [
+  {
+   "mapping_id": 83,
+   "mapping_type": "HEADER",
+   "source_value": "Cost-to-Serve USD",
+   "source_key": "cost-to-serve usd",
+   "canonical_value": "CTS USD",
+   "canonical_code": "cts_usd",
+   "parent_code": null,
+   "attributes": {
+    "measure": "CTS",
+    "data_type": "number"
+   },
+   "is_canonical": false,
+   "source_system": "Finance pack FY26 P08 v1",
+   "status": "PENDING",
+   "owner_role": "MAPPING_OWNER",
+   "proposed_by": "validation engine (FIN-2026-08-V1)",
+   "proposed_at": "2026-12-03T09:13:12.383452+00:00",
+   "decided_by": null,
+   "decided_at": null,
+   "decision_reason": null,
+   "origin_submission_id": "FIN-2026-08-V1",
+   "confidence": 0.84,
+   "version": 1,
+   "updated_at": "2026-12-03T09:13:12.383452+00:00",
+   "origin_file": "FY26_P08_Finance_Pack_v1.xlsx",
+   "canonical_options": [
+    {
+     "code": "reporting_month",
+     "label": "Reporting Month"
+    },
+    {
+     "code": "region",
+     "label": "Region"
+    },
+    {
+     "code": "country",
+     "label": "Country"
+    },
+    {
+     "code": "franchise",
+     "label": "Franchise"
+    },
+    {
+     "code": "business_unit",
+     "label": "Business Unit"
+    },
+    {
+     "code": "gross_sales_usd",
+     "label": "Gross Sales USD"
+    },
+    {
+     "code": "sales_deductions_usd",
+     "label": "Sales Deductions USD"
+    },
+    {
+     "code": "net_sales_usd",
+     "label": "Net Sales USD"
+    },
+    {
+     "code": "vmc_usd",
+     "label": "VMC USD"
+    },
+    {
+     "code": "cts_usd",
+     "label": "CTS USD"
+    },
+    {
+     "code": "gross_margin_usd",
+     "label": "Gross Margin USD"
+    },
+    {
+     "code": "fy_budget_usd",
+     "label": "FY Budget Net Sales USD"
+    },
+    {
+     "code": "phasing_pct",
+     "label": "Phasing %"
+    },
+    {
+     "code": "summary_actual",
+     "label": "Actual Net Sales USD"
+    },
+    {
+     "code": "summary_budget",
+     "label": "Budget Net Sales USD"
+    },
+    {
+     "code": "summary_variance",
+     "label": "Variance vs Budget USD"
+    },
+    {
+     "code": "summary_variance_pct",
+     "label": "Variance vs Budget %"
+    },
+    {
+     "code": "summary_roy_projection",
+     "label": "ROY Projection USD"
+    }
+   ],
+   "impacted_issues": 0
+  },
+  {
+   "mapping_id": 84,
+   "mapping_type": "HEADER",
+   "source_value": "Net Revenue USD",
+   "source_key": "net revenue usd",
+   "canonical_value": "Net Sales USD",
+   "canonical_code": "net_sales_usd",
+   "parent_code": null,
+   "attributes": {
+    "measure": "SALES",
+    "data_type": "number"
+   },
+   "is_canonical": false,
+   "source_system": "Finance pack FIN-2026-09-V1",
+   "status": "PENDING",
+   "owner_role": "MAPPING_OWNER",
+   "proposed_by": "validation engine (FIN-2026-09-V1)",
+   "proposed_at": "2026-12-09T09:13:12.509455+00:00",
+   "decided_by": null,
+   "decided_at": null,
+   "decision_reason": null,
+   "origin_submission_id": "FIN-2026-09-V1",
+   "confidence": 0.53,
+   "version": 1,
+   "updated_at": "2026-12-09T09:13:12.509456+00:00",
+   "origin_file": "FY26_P09_Finance_Pack_v1.xlsx",
+   "canonical_options": [
+    {
+     "code": "reporting_month",
+     "label": "Reporting Month"
+    },
+    {
+     "code": "region",
+     "label": "Region"
+    },
+    {
+     "code": "country",
+     "label": "Country"
+    },
+    {
+     "code": "franchise",
+     "label": "Franchise"
+    },
+    {
+     "code": "business_unit",
+     "label": "Business Unit"
+    },
+    {
+     "code": "gross_sales_usd",
+     "label": "Gross Sales USD"
+    },
+    {
+     "code": "sales_deductions_usd",
+     "label": "Sales Deductions USD"
+    },
+    {
+     "code": "net_sales_usd",
+     "label": "Net Sales USD"
+    },
+    {
+     "code": "vmc_usd",
+     "label": "VMC USD"
+    },
+    {
+     "code": "cts_usd",
+     "label": "CTS USD"
+    },
+    {
+     "code": "gross_margin_usd",
+     "label": "Gross Margin USD"
+    },
+    {
+     "code": "fy_budget_usd",
+     "label": "FY Budget Net Sales USD"
+    },
+    {
+     "code": "phasing_pct",
+     "label": "Phasing %"
+    },
+    {
+     "code": "summary_actual",
+     "label": "Actual Net Sales USD"
+    },
+    {
+     "code": "summary_budget",
+     "label": "Budget Net Sales USD"
+    },
+    {
+     "code": "summary_variance",
+     "label": "Variance vs Budget USD"
+    },
+    {
+     "code": "summary_variance_pct",
+     "label": "Variance vs Budget %"
+    },
+    {
+     "code": "summary_roy_projection",
+     "label": "ROY Projection USD"
+    }
+   ],
+   "impacted_issues": 1
+  },
+  {
+   "mapping_id": 85,
+   "mapping_type": "FRANCHISE",
+   "source_value": "Ortho & Spine",
+   "source_key": "ortho & spine",
+   "canonical_value": "Orthopaedics",
+   "canonical_code": "ORTHO",
+   "parent_code": null,
+   "attributes": {},
+   "is_canonical": false,
+   "source_system": "Finance pack FIN-2026-09-V1",
+   "status": "PENDING",
+   "owner_role": "MAPPING_OWNER",
+   "proposed_by": "validation engine (FIN-2026-09-V1)",
+   "proposed_at": "2026-12-09T09:13:12.509532+00:00",
+   "decided_by": null,
+   "decided_at": null,
+   "decision_reason": null,
+   "origin_submission_id": "FIN-2026-09-V1",
+   "confidence": 0.68,
+   "version": 1,
+   "updated_at": "2026-12-09T09:13:12.509532+00:00",
+   "origin_file": "FY26_P09_Finance_Pack_v1.xlsx",
+   "canonical_options": [
+    {
+     "code": "ORTHO",
+     "label": "Orthopaedics"
+    },
+    {
+     "code": "MSNT",
+     "label": "MedSurg & Neurotechnology"
+    }
+   ],
+   "impacted_issues": 1
+  }
+ ],
+ "note": null
+}

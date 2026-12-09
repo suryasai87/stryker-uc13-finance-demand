@@ -1,0 +1,290 @@
+{
+ "source": "app",
+ "data": {
+  "regions": [
+   {
+    "code": "AMER",
+    "label": "Americas"
+   },
+   {
+    "code": "EMEA",
+    "label": "EMEA"
+   }
+  ],
+  "countries": [
+   {
+    "code": "US",
+    "label": "United States",
+    "region": "AMER"
+   },
+   {
+    "code": "CA",
+    "label": "Canada",
+    "region": "AMER"
+   },
+   {
+    "code": "DE",
+    "label": "Germany",
+    "region": "EMEA"
+   },
+   {
+    "code": "GB",
+    "label": "United Kingdom",
+    "region": "EMEA"
+   }
+  ],
+  "franchises": [
+   {
+    "code": "ORTHO",
+    "label": "Orthopaedics"
+   },
+   {
+    "code": "MSNT",
+    "label": "MedSurg & Neurotechnology"
+   }
+  ],
+  "bus": [
+   {
+    "code": "JR",
+    "label": "Joint Replacement",
+    "franchise": "ORTHO"
+   },
+   {
+    "code": "TE",
+    "label": "Trauma & Extremities",
+    "franchise": "ORTHO"
+   },
+   {
+    "code": "INST",
+    "label": "Instruments",
+    "franchise": "MSNT"
+   }
+  ],
+  "months": [
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
+  ],
+  "views": [
+   "MTD",
+   "QTD",
+   "YTD",
+   "FY"
+  ],
+  "mapping_types": {
+   "HEADER": "Financial column header",
+   "MEASURE": "Financial measure / KPI",
+   "SCENARIO": "Worksheet / Actual-Budget-Projection classification",
+   "REGION": "Region",
+   "COUNTRY": "Country",
+   "MARKET": "Market",
+   "FRANCHISE": "Franchise",
+   "BUSINESS_UNIT": "Business unit",
+   "PRODUCT": "Product hierarchy (SKU -> BU)",
+   "SEGMENT": "Base business / NPI classification"
+  },
+  "roles": {
+   "FINANCE_SUBMITTER": "Finance submitter",
+   "MAPPING_OWNER": "Mapping owner",
+   "DEMAND_PLANNER": "Demand planner",
+   "REPORTING_ADMIN": "Reporting / Admin"
+  },
+  "template": [
+   {
+    "worksheet": "Actuals",
+    "classification": "ACTUAL",
+    "mandatory": true,
+    "required_columns": [
+     "Reporting Month",
+     "Region",
+     "Country",
+     "Franchise",
+     "Business Unit",
+     "Net Sales USD",
+     "VMC USD",
+     "CTS USD"
+    ],
+    "optional_columns": [
+     "Gross Sales USD",
+     "Sales Deductions USD",
+     "Gross Margin USD"
+    ],
+    "period_rule": "Reporting Month = submitted period"
+   },
+   {
+    "worksheet": "Budget",
+    "classification": "BUDGET",
+    "mandatory": true,
+    "required_columns": [
+     "Reporting Month",
+     "Region",
+     "Country",
+     "Franchise",
+     "Business Unit",
+     "Net Sales USD",
+     "VMC USD",
+     "CTS USD"
+    ],
+    "optional_columns": [
+     "FY Budget Net Sales USD",
+     "Phasing %"
+    ],
+    "period_rule": "Reporting Month = submitted period"
+   },
+   {
+    "worksheet": "Projection",
+    "classification": "PROJECTION",
+    "mandatory": true,
+    "required_columns": [
+     "Reporting Month",
+     "Region",
+     "Country",
+     "Franchise",
+     "Business Unit",
+     "Net Sales USD",
+     "VMC USD",
+     "CTS USD"
+    ],
+    "optional_columns": [],
+    "period_rule": "Months after the submitted period, same fiscal year"
+   },
+   {
+    "worksheet": "Finance Summary",
+    "classification": "SUMMARY",
+    "mandatory": true,
+    "required_columns": [
+     "Franchise",
+     "Actual Net Sales USD",
+     "Budget Net Sales USD"
+    ],
+    "optional_columns": [
+     "Variance vs Budget USD",
+     "Variance vs Budget %",
+     "ROY Projection USD"
+    ],
+    "period_rule": "-"
+   },
+   {
+    "worksheet": "Cover",
+    "classification": "COVER",
+    "mandatory": false,
+    "required_columns": [],
+    "optional_columns": [],
+    "period_rule": "-"
+   }
+  ],
+  "checks": [
+   {
+    "code": "FILE_FORMAT",
+    "name": "File Format",
+    "requirement": "The submitted file is in an accepted format (.xlsx / .xlsm, readable workbook)."
+   },
+   {
+    "code": "WORKSHEET_AVAILABILITY",
+    "name": "Worksheet Availability",
+    "requirement": "All mandatory worksheets are present."
+   },
+   {
+    "code": "WORKSHEET_NAMING",
+    "name": "Worksheet Naming",
+    "requirement": "Missing, renamed or unexpected worksheets are identified."
+   },
+   {
+    "code": "COLUMN_HEADERS",
+    "name": "Column Headers",
+    "requirement": "Mandatory and expected column headers are valid."
+   },
+   {
+    "code": "DUPLICATE_COLUMNS",
+    "name": "Duplicate Columns",
+    "requirement": "No duplicate or ambiguous column names."
+   },
+   {
+    "code": "DATA_TYPES",
+    "name": "Data Types",
+    "requirement": "Financial values, dates and text fields are valid."
+   },
+   {
+    "code": "FORMULA_ERRORS",
+    "name": "Formula Errors",
+    "requirement": "No #REF!, #VALUE!, #DIV/0! or other formula errors."
+   },
+   {
+    "code": "MANDATORY_FIELDS",
+    "name": "Mandatory Fields",
+    "requirement": "Required fields have values."
+   },
+   {
+    "code": "REPORTING_PERIOD",
+    "name": "Reporting Period",
+    "requirement": "Data corresponds to the submitted period."
+   },
+   {
+    "code": "DUPLICATE_RECORDS",
+    "name": "Duplicate Records",
+    "requirement": "No unintended duplicate financial records."
+   },
+   {
+    "code": "EMPTY_WORKSHEETS",
+    "name": "Empty Worksheets",
+    "requirement": "Worksheets contain usable financial data."
+   },
+   {
+    "code": "DUPLICATE_SUBMISSIONS",
+    "name": "Duplicate Submissions",
+    "requirement": "The file was not submitted or processed before."
+   },
+   {
+    "code": "MAPPING_VALIDATION",
+    "name": "Business Mapping (\u00a75.4)",
+    "requirement": "Headers, measures and hierarchy values map to approved mappings."
+   },
+   {
+    "code": "SUMMARY_TIE_OUT",
+    "name": "Finance Summary tie-out",
+    "requirement": "Finance Summary totals reconcile to the detail worksheets."
+   }
+  ],
+  "periods": [
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
+  ],
+  "demo_period": "2026-09",
+  "latest_actual_month": "2026-09",
+  "rules": {
+   "R1_MAPPING_SLA": {
+    "reminder_h": 24,
+    "escalate_h": 72,
+    "label": "Mapping approval SLA"
+   },
+   "R2_EXCEPTION_SLA": {
+    "reminder_h": 48,
+    "escalate_h": 96,
+    "label": "Open blocking exceptions"
+   },
+   "R3_PUBLISH_STALLED": {
+    "alert_min": 30,
+    "label": "Publish run stalled"
+   }
+  }
+ }
+}

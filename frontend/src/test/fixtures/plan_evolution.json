@@ -1,0 +1,439 @@
+{
+ "source": "warehouse",
+ "data": {
+  "adjusted": true,
+  "filters": {},
+  "submissions": [
+   {
+    "label": "L0",
+    "submission_id": "DP-2026-10",
+    "cycle_month": "2026-10",
+    "cutoff_month": "2026-09",
+    "actual_period": "2026-01 to 2026-09",
+    "forecast_period": "2026-10 to 2026-12"
+   },
+   {
+    "label": "L1",
+    "submission_id": "DP-2026-09",
+    "cycle_month": "2026-09",
+    "cutoff_month": "2026-08",
+    "actual_period": "2026-01 to 2026-08",
+    "forecast_period": "2026-09 to 2026-12"
+   },
+   {
+    "label": "L2",
+    "submission_id": "DP-2026-08",
+    "cycle_month": "2026-08",
+    "cutoff_month": "2026-07",
+    "actual_period": "2026-01 to 2026-07",
+    "forecast_period": "2026-08 to 2026-12"
+   }
+  ],
+  "series": {
+   "L0": [
+    {
+     "month": "2026-01",
+     "revenue": 128582520.96,
+     "units": 29383,
+     "asp": 4376.09,
+     "cum_revenue": 128582520.96,
+     "cum_units": 29383,
+     "is_actual": true
+    },
+    {
+     "month": "2026-02",
+     "revenue": 123774443.11,
+     "units": 28501,
+     "asp": 4342.81,
+     "cum_revenue": 252356964.07,
+     "cum_units": 57884,
+     "is_actual": true
+    },
+    {
+     "month": "2026-03",
+     "revenue": 141560416.57,
+     "units": 32664,
+     "asp": 4333.84,
+     "cum_revenue": 393917380.64,
+     "cum_units": 90548,
+     "is_actual": true
+    },
+    {
+     "month": "2026-04",
+     "revenue": 132128108.18,
+     "units": 30689,
+     "asp": 4305.39,
+     "cum_revenue": 526045488.82,
+     "cum_units": 121237,
+     "is_actual": true
+    },
+    {
+     "month": "2026-05",
+     "revenue": 136448510.4,
+     "units": 31621,
+     "asp": 4315.12,
+     "cum_revenue": 662493999.22,
+     "cum_units": 152858,
+     "is_actual": true
+    },
+    {
+     "month": "2026-06",
+     "revenue": 137625921.0,
+     "units": 31841,
+     "asp": 4322.29,
+     "cum_revenue": 800119920.22,
+     "cum_units": 184699,
+     "is_actual": true
+    },
+    {
+     "month": "2026-07",
+     "revenue": 126292380.11,
+     "units": 29295,
+     "asp": 4311.06,
+     "cum_revenue": 926412300.33,
+     "cum_units": 213994,
+     "is_actual": true
+    },
+    {
+     "month": "2026-08",
+     "revenue": 130473145.83,
+     "units": 29956,
+     "asp": 4355.49,
+     "cum_revenue": 1056885446.16,
+     "cum_units": 243950,
+     "is_actual": true
+    },
+    {
+     "month": "2026-09",
+     "revenue": 135548091.32,
+     "units": 31469,
+     "asp": 4307.35,
+     "cum_revenue": 1192433537.48,
+     "cum_units": 275419,
+     "is_actual": true
+    },
+    {
+     "month": "2026-10",
+     "revenue": 142096887.11,
+     "units": 32095,
+     "asp": 4316.87,
+     "cum_revenue": 1334530424.59,
+     "cum_units": 307514,
+     "is_actual": false
+    },
+    {
+     "month": "2026-11",
+     "revenue": 141176207.78,
+     "units": 31851,
+     "asp": 4321.03,
+     "cum_revenue": 1475706632.37,
+     "cum_units": 339365,
+     "is_actual": false
+    },
+    {
+     "month": "2026-12",
+     "revenue": 158395425.2,
+     "units": 35854,
+     "asp": 4318.86,
+     "cum_revenue": 1634102057.57,
+     "cum_units": 375219,
+     "is_actual": false
+    }
+   ],
+   "L1": [
+    {
+     "month": "2026-01",
+     "revenue": 128582520.96,
+     "units": 29383,
+     "asp": 4376.09,
+     "cum_revenue": 128582520.96,
+     "cum_units": 29383,
+     "is_actual": true
+    },
+    {
+     "month": "2026-02",
+     "revenue": 123774443.11,
+     "units": 28501,
+     "asp": 4342.81,
+     "cum_revenue": 252356964.07,
+     "cum_units": 57884,
+     "is_actual": true
+    },
+    {
+     "month": "2026-03",
+     "revenue": 141560416.57,
+     "units": 32664,
+     "asp": 4333.84,
+     "cum_revenue": 393917380.64,
+     "cum_units": 90548,
+     "is_actual": true
+    },
+    {
+     "month": "2026-04",
+     "revenue": 132128108.18,
+     "units": 30689,
+     "asp": 4305.39,
+     "cum_revenue": 526045488.82,
+     "cum_units": 121237,
+     "is_actual": true
+    },
+    {
+     "month": "2026-05",
+     "revenue": 136448510.4,
+     "units": 31621,
+     "asp": 4315.12,
+     "cum_revenue": 662493999.22,
+     "cum_units": 152858,
+     "is_actual": true
+    },
+    {
+     "month": "2026-06",
+     "revenue": 137625921.0,
+     "units": 31841,
+     "asp": 4322.29,
+     "cum_revenue": 800119920.22,
+     "cum_units": 184699,
+     "is_actual": true
+    },
+    {
+     "month": "2026-07",
+     "revenue": 126292380.11,
+     "units": 29295,
+     "asp": 4311.06,
+     "cum_revenue": 926412300.33,
+     "cum_units": 213994,
+     "is_actual": true
+    },
+    {
+     "month": "2026-08",
+     "revenue": 130473145.83,
+     "units": 29956,
+     "asp": 4355.49,
+     "cum_revenue": 1056885446.16,
+     "cum_units": 243950,
+     "is_actual": true
+    },
+    {
+     "month": "2026-09",
+     "revenue": 140260421.5,
+     "units": 31608,
+     "asp": 4325.28,
+     "cum_revenue": 1197145867.66,
+     "cum_units": 275558,
+     "is_actual": false
+    },
+    {
+     "month": "2026-10",
+     "revenue": 144858277.74,
+     "units": 32694,
+     "asp": 4322.24,
+     "cum_revenue": 1342004145.4,
+     "cum_units": 308252,
+     "is_actual": false
+    },
+    {
+     "month": "2026-11",
+     "revenue": 143892716.09,
+     "units": 32439,
+     "asp": 4326.45,
+     "cum_revenue": 1485896861.49,
+     "cum_units": 340691,
+     "is_actual": false
+    },
+    {
+     "month": "2026-12",
+     "revenue": 161686350.96,
+     "units": 36607,
+     "asp": 4319.92,
+     "cum_revenue": 1647583212.45,
+     "cum_units": 377298,
+     "is_actual": false
+    }
+   ],
+   "L2": [
+    {
+     "month": "2026-01",
+     "revenue": 128582520.96,
+     "units": 29383,
+     "asp": 4376.09,
+     "cum_revenue": 128582520.96,
+     "cum_units": 29383,
+     "is_actual": true
+    },
+    {
+     "month": "2026-02",
+     "revenue": 123774443.11,
+     "units": 28501,
+     "asp": 4342.81,
+     "cum_revenue": 252356964.07,
+     "cum_units": 57884,
+     "is_actual": true
+    },
+    {
+     "month": "2026-03",
+     "revenue": 141560416.57,
+     "units": 32664,
+     "asp": 4333.84,
+     "cum_revenue": 393917380.64,
+     "cum_units": 90548,
+     "is_actual": true
+    },
+    {
+     "month": "2026-04",
+     "revenue": 132128108.18,
+     "units": 30689,
+     "asp": 4305.39,
+     "cum_revenue": 526045488.82,
+     "cum_units": 121237,
+     "is_actual": true
+    },
+    {
+     "month": "2026-05",
+     "revenue": 136448510.4,
+     "units": 31621,
+     "asp": 4315.12,
+     "cum_revenue": 662493999.22,
+     "cum_units": 152858,
+     "is_actual": true
+    },
+    {
+     "month": "2026-06",
+     "revenue": 137625921.0,
+     "units": 31841,
+     "asp": 4322.29,
+     "cum_revenue": 800119920.22,
+     "cum_units": 184699,
+     "is_actual": true
+    },
+    {
+     "month": "2026-07",
+     "revenue": 126292380.11,
+     "units": 29295,
+     "asp": 4311.06,
+     "cum_revenue": 926412300.33,
+     "cum_units": 213994,
+     "is_actual": true
+    },
+    {
+     "month": "2026-08",
+     "revenue": 132818099.43,
+     "units": 30037,
+     "asp": 4328.6,
+     "cum_revenue": 1059230399.76,
+     "cum_units": 244031,
+     "is_actual": false
+    },
+    {
+     "month": "2026-09",
+     "revenue": 139414593.07,
+     "units": 31519,
+     "asp": 4334.36,
+     "cum_revenue": 1198644992.83,
+     "cum_units": 275550,
+     "is_actual": false
+    },
+    {
+     "month": "2026-10",
+     "revenue": 144042386.74,
+     "units": 32616,
+     "asp": 4330.46,
+     "cum_revenue": 1342687379.57,
+     "cum_units": 308166,
+     "is_actual": false
+    },
+    {
+     "month": "2026-11",
+     "revenue": 143043507.5,
+     "units": 32455,
+     "asp": 4321.17,
+     "cum_revenue": 1485730887.07,
+     "cum_units": 340621,
+     "is_actual": false
+    },
+    {
+     "month": "2026-12",
+     "revenue": 160759462.19,
+     "units": 36514,
+     "asp": 4326.0,
+     "cum_revenue": 1646490349.26,
+     "cum_units": 377135,
+     "is_actual": false
+    }
+   ]
+  },
+  "comparisons": [
+   {
+    "comparison": "L1 vs L0",
+    "from": "L1",
+    "to": "L0",
+    "from_revenue": 1647583212.45,
+    "to_revenue": 1634102057.57,
+    "revenue_change": -13481154.88,
+    "revenue_change_pct": -0.008182,
+    "from_units": 377298,
+    "to_units": 375219,
+    "units_change": -2079,
+    "from_asp": 4329.19,
+    "to_asp": 4326.7,
+    "asp_change": -2.49
+   },
+   {
+    "comparison": "L2 vs L1",
+    "from": "L2",
+    "to": "L1",
+    "from_revenue": 1646490349.26,
+    "to_revenue": 1647583212.45,
+    "revenue_change": 1092863.19,
+    "revenue_change_pct": 0.000664,
+    "from_units": 377135,
+    "to_units": 377298,
+    "units_change": 163,
+    "from_asp": 4328.66,
+    "to_asp": 4329.19,
+    "asp_change": 0.53
+   },
+   {
+    "comparison": "L2 vs L0",
+    "from": "L2",
+    "to": "L0",
+    "from_revenue": 1646490349.26,
+    "to_revenue": 1634102057.57,
+    "revenue_change": -12388291.69,
+    "revenue_change_pct": -0.007524,
+    "from_units": 377135,
+    "to_units": 375219,
+    "units_change": -1916,
+    "from_asp": 4328.66,
+    "to_asp": 4326.7,
+    "asp_change": -1.96
+   }
+  ],
+  "by_bu": [
+   {
+    "bu_code": "JR",
+    "label": "Joint Replacement",
+    "L0": 843738105.44,
+    "L1": 851437440.44,
+    "L2": 851207229.49
+   },
+   {
+    "bu_code": "TE",
+    "label": "Trauma & Extremities",
+    "L0": 364630371.38,
+    "L1": 365853891.41,
+    "L2": 365378297.36
+   },
+   {
+    "bu_code": "INST",
+    "label": "Instruments",
+    "L0": 425733580.75,
+    "L1": 430291880.6,
+    "L2": 429904822.41
+   }
+  ],
+  "published_period": "2026-08",
+  "publish_run_id": "synthetic",
+  "published_at": "2026-12-01T00:00:00"
+ },
+ "note": null
+}

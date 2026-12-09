@@ -1,0 +1,445 @@
+{
+ "source": "warehouse",
+ "data": {
+  "period": "2026-08",
+  "view": "YTD",
+  "window": [
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08"
+  ],
+  "published_period": "2026-08",
+  "by": "region",
+  "filters": {},
+  "kpis": [
+   {
+    "code": "SALES",
+    "name": "Sales",
+    "category": "Financial",
+    "definition": "Validated net sales from the finance pack",
+    "formula": "SUM(net_sales_usd)",
+    "aggregation": "additive",
+    "unit": "usd",
+    "value": 1056885446.16,
+    "budget": 1068543037.0,
+    "projection": 1055607663.28,
+    "py": 934434180.58,
+    "var_budget": -11657590.84,
+    "var_budget_pct": -0.01091,
+    "var_projection": 1277782.88,
+    "var_projection_pct": 0.00121,
+    "yoy_pct": 0.131043,
+    "status": "warn",
+    "note": null
+   },
+   {
+    "code": "VMC",
+    "name": "Variable Manufacturing Cost (VMC)",
+    "category": "Financial",
+    "definition": "Variable manufacturing cost from the finance pack",
+    "formula": "SUM(vmc_usd)",
+    "aggregation": "additive",
+    "unit": "usd",
+    "value": 335061012.2,
+    "budget": 333466469.91,
+    "py": 296710595.21,
+    "pct_of_sales": 0.317027,
+    "budget_pct_of_sales": 0.312076,
+    "var_budget": 1594542.29,
+    "status": "warn",
+    "note": "Actual months only"
+   },
+   {
+    "code": "CTS",
+    "name": "Cost to Serve (CTS)",
+    "category": "Financial",
+    "definition": "Cost to serve from the finance pack",
+    "formula": "SUM(cts_usd)",
+    "aggregation": "additive",
+    "unit": "usd",
+    "value": 110827310.19,
+    "budget": 108647553.44,
+    "py": 97324449.1,
+    "pct_of_sales": 0.104862,
+    "budget_pct_of_sales": 0.101678,
+    "var_budget": 2179756.75,
+    "status": "warn",
+    "note": "Actual months only"
+   },
+   {
+    "code": "BACKORDER",
+    "name": "Backorder",
+    "category": "Service",
+    "definition": "Open customer backorder value at period end",
+    "formula": "SUM(open_value_usd)",
+    "aggregation": "stock (period-end)",
+    "unit": "usd",
+    "value": 2667265.87,
+    "prior": 2618697.73,
+    "as_of": "2026-08",
+    "status": "warn"
+   },
+   {
+    "code": "BACKORDER_PCT",
+    "name": "Backorder % of Sales",
+    "category": "Service",
+    "definition": "Backorder value / sales of the period",
+    "formula": "backorder / sales",
+    "aggregation": "ratio of components",
+    "unit": "pct",
+    "value": 0.020443,
+    "prior": 0.020735,
+    "as_of": "2026-08",
+    "status": "warn"
+   },
+   {
+    "code": "GROSS_INVENTORY",
+    "name": "Gross Inventory",
+    "category": "Inventory",
+    "definition": "Total inventory value (FG + WIP + raw) at period end",
+    "formula": "SUM(fg + wip + raw) at period end",
+    "aggregation": "stock (period-end)",
+    "unit": "usd",
+    "value": 440350090.47,
+    "year_start": 408445049.61,
+    "as_of": "2026-08",
+    "status": "bad"
+   },
+   {
+    "code": "NET_INVENTORY",
+    "name": "Net Inventory",
+    "category": "Inventory",
+    "definition": "Gross inventory less applicable E&O provisions",
+    "formula": "gross_inventory - provision",
+    "aggregation": "stock (period-end)",
+    "unit": "usd",
+    "value": 426188245.9,
+    "year_start": 394977460.86,
+    "provision": 14161844.57,
+    "as_of": "2026-08",
+    "status": "bad"
+   },
+   {
+    "code": "GROSS_DII",
+    "name": "Gross Days in Inventory",
+    "category": "Inventory",
+    "definition": "Gross inventory / trailing-3-month VMC per day",
+    "formula": "gross_inventory / (VMC_T3M / days_T3M)",
+    "aggregation": "ratio of components",
+    "unit": "days",
+    "value": 324.0,
+    "year_start": 301.3,
+    "as_of": "2026-08",
+    "status": "bad",
+    "note": null
+   },
+   {
+    "code": "NET_DII",
+    "name": "Net Days in Inventory",
+    "category": "Inventory",
+    "definition": "Net inventory / trailing-3-month VMC per day",
+    "formula": "net_inventory / (VMC_T3M / days_T3M)",
+    "aggregation": "ratio of components",
+    "unit": "days",
+    "value": 313.6,
+    "year_start": 291.4,
+    "as_of": "2026-08",
+    "status": "bad",
+    "note": null
+   },
+   {
+    "code": "EO_INVENTORY",
+    "name": "Excess & Obsolete Inventory",
+    "category": "Inventory",
+    "definition": "Excess + obsolete exposure at period end, with provision",
+    "formula": "excess + obsolete",
+    "aggregation": "stock (period-end)",
+    "unit": "usd",
+    "value": 21499597.49,
+    "year_start": 20466059.24,
+    "provision": 14161844.57,
+    "pct_of_gross": 0.048824,
+    "as_of": "2026-08",
+    "status": "good"
+   },
+   {
+    "code": "FORECAST_ACCURACY",
+    "name": "Demand Forecast Accuracy",
+    "category": "Planning",
+    "definition": "1 - sum|F - A| / sum A, lag-1, units",
+    "formula": "1 - abs_error_units / actual_units",
+    "aggregation": "ratio of components",
+    "unit": "pct",
+    "value": 0.850969,
+    "target": 0.85,
+    "status": "good"
+   },
+   {
+    "code": "FORECAST_BIAS",
+    "name": "Forecast Bias",
+    "category": "Planning",
+    "definition": "(sum F - sum A) / sum A, lag-1; + = over-forecast",
+    "formula": "(forecast_units - actual_units) / actual_units",
+    "aggregation": "ratio of components",
+    "unit": "pct",
+    "value": 0.018299,
+    "target": 0.05,
+    "status": "good"
+   },
+   {
+    "code": "NRP_ACCURACY",
+    "name": "NRP Accuracy",
+    "category": "Planning",
+    "definition": "Net requirements plan accuracy reported by the planning tool",
+    "formula": "actual-unit weighted average of nrp_accuracy_pct",
+    "aggregation": "weighted average",
+    "unit": "pct",
+    "value": 0.9056195400696864,
+    "target": 0.9,
+    "status": "good"
+   }
+  ],
+  "breakdown": [
+   {
+    "code": "AMER",
+    "label": "Americas",
+    "sales": 867937342.06,
+    "budget": 877647984.02,
+    "projection": 866492902.01,
+    "py": 757486077.72,
+    "var_budget": -9710641.96,
+    "var_budget_pct": -0.011064,
+    "yoy_pct": 0.145813,
+    "vmc_pct": 0.315818,
+    "cts_pct": 0.105751,
+    "backorder": 2034171.54,
+    "backorder_pct": 0.018971
+   },
+   {
+    "code": "EMEA",
+    "label": "EMEA",
+    "sales": 188948104.1,
+    "budget": 190895052.98,
+    "projection": 189114761.27,
+    "py": 176948102.86,
+    "var_budget": -1946948.88,
+    "var_budget_pct": -0.010199,
+    "yoy_pct": 0.067817,
+    "vmc_pct": 0.322577,
+    "cts_pct": 0.100778,
+    "backorder": 633094.33,
+    "backorder_pct": 0.02723
+   }
+  ],
+  "trend": [
+   {
+    "month": "2026-01",
+    "actual": 128582520.96,
+    "erp_actual": 128582520.96,
+    "budget": 128754985.28,
+    "projection": 128178610.32,
+    "py": 112855973.96
+   },
+   {
+    "month": "2026-02",
+    "actual": 123774443.11,
+    "erp_actual": 123774443.11,
+    "budget": 125339312.06,
+    "projection": 123445253.79,
+    "py": 110131786.86
+   },
+   {
+    "month": "2026-03",
+    "actual": 141560416.57,
+    "erp_actual": 141560416.57,
+    "budget": 142660562.67,
+    "projection": 141325155.46,
+    "py": 124252998.03
+   },
+   {
+    "month": "2026-04",
+    "actual": 132128108.18,
+    "erp_actual": 132128108.18,
+    "budget": 134006658.5,
+    "projection": 131220853.99,
+    "py": 117024436.23
+   },
+   {
+    "month": "2026-05",
+    "actual": 136448510.4,
+    "erp_actual": 136448510.4,
+    "budget": 137111773.98,
+    "projection": 136221985.91,
+    "py": 119277356.06
+   },
+   {
+    "month": "2026-06",
+    "actual": 137625921.0,
+    "erp_actual": 137625921.0,
+    "budget": 140108889.44,
+    "projection": 137655602.04,
+    "py": 123130422.35
+   },
+   {
+    "month": "2026-07",
+    "actual": 126292380.11,
+    "erp_actual": 126292380.11,
+    "budget": 128781869.79,
+    "projection": 126444674.66,
+    "py": 112322294.68
+   },
+   {
+    "month": "2026-08",
+    "actual": 130473145.83,
+    "erp_actual": 130473145.83,
+    "budget": 131778985.28,
+    "projection": 131115527.11,
+    "py": 115438912.41
+   },
+   {
+    "month": "2026-09",
+    "actual": null,
+    "erp_actual": 135548091.32,
+    "budget": 138731773.98,
+    "projection": 140681202.77,
+    "py": 122013893.09
+   },
+   {
+    "month": "2026-10",
+    "actual": null,
+    "erp_actual": null,
+    "budget": 143227447.2,
+    "projection": 145292852.56,
+    "py": 126610717.73
+   },
+   {
+    "month": "2026-11",
+    "actual": null,
+    "erp_actual": null,
+    "budget": 142484889.44,
+    "projection": 144324394.24,
+    "py": 125417644.19
+   },
+   {
+    "month": "2026-12",
+    "actual": null,
+    "erp_actual": null,
+    "budget": 160346140.07,
+    "projection": 162171410.02,
+    "py": 141482534.62
+   }
+  ],
+  "ops_trend": [
+   {
+    "month": "2025-12",
+    "gross_inventory": 408445049.61,
+    "net_inventory": 394977460.86,
+    "eo": 20466059.24,
+    "gross_dii": 301.3,
+    "net_dii": 291.4,
+    "forecast_accuracy": null,
+    "forecast_bias": null
+   },
+   {
+    "month": "2026-01",
+    "gross_inventory": 416305431.57,
+    "net_inventory": 402056802.83,
+    "eo": 22207025.43,
+    "gross_dii": 305.6,
+    "net_dii": 295.1,
+    "forecast_accuracy": 0.878331,
+    "forecast_bias": 0.102746
+   },
+   {
+    "month": "2026-02",
+    "gross_inventory": 416447285.38,
+    "net_inventory": 402461880.98,
+    "eo": 21686150.19,
+    "gross_dii": 300.3,
+    "net_dii": 290.2,
+    "forecast_accuracy": 0.816884,
+    "forecast_bias": -0.020315
+   },
+   {
+    "month": "2026-03",
+    "gross_inventory": 422809250.3,
+    "net_inventory": 408203783.22,
+    "eo": 22692480.11,
+    "gross_dii": 304.9,
+    "net_dii": 294.4,
+    "forecast_accuracy": 0.851947,
+    "forecast_bias": -0.096498
+   },
+   {
+    "month": "2026-04",
+    "gross_inventory": 426001638.78,
+    "net_inventory": 412770702.45,
+    "eo": 20418693.4,
+    "gross_dii": 301.0,
+    "net_dii": 291.7,
+    "forecast_accuracy": 0.850728,
+    "forecast_bias": 0.098895
+   },
+   {
+    "month": "2026-05",
+    "gross_inventory": 433103391.33,
+    "net_inventory": 420094985.01,
+    "eo": 19948090.93,
+    "gross_dii": 306.0,
+    "net_dii": 296.8,
+    "forecast_accuracy": 0.853926,
+    "forecast_bias": 0.037096
+   },
+   {
+    "month": "2026-06",
+    "gross_inventory": 435753974.65,
+    "net_inventory": 421524046.3,
+    "eo": 22325059.79,
+    "gross_dii": 308.0,
+    "net_dii": 297.9,
+    "forecast_accuracy": 0.859207,
+    "forecast_bias": 0.118558
+   },
+   {
+    "month": "2026-07",
+    "gross_inventory": 442610669.23,
+    "net_inventory": 427733221.61,
+    "eo": 23446732.57,
+    "gross_dii": 320.5,
+    "net_dii": 309.7,
+    "forecast_accuracy": 0.813074,
+    "forecast_bias": -0.147875
+   },
+   {
+    "month": "2026-08",
+    "gross_inventory": 440350090.47,
+    "net_inventory": 426188245.9,
+    "eo": 21499597.49,
+    "gross_dii": 324.0,
+    "net_dii": 313.6,
+    "forecast_accuracy": 0.880925,
+    "forecast_bias": 0.050908
+   },
+   {
+    "month": "2026-09",
+    "gross_inventory": 449910130.24,
+    "net_inventory": 434714268.27,
+    "eo": 23593659.71,
+    "gross_dii": null,
+    "net_dii": null,
+    "forecast_accuracy": 0.827513,
+    "forecast_bias": 0.140837
+   }
+  ],
+  "grain_note": null,
+  "pending_note": null,
+  "publish_run_id": "synthetic",
+  "published_at": "2026-12-01T00:00:00"
+ },
+ "note": null
+}

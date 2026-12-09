@@ -1,0 +1,20 @@
+{
+ "source": "lakebase",
+ "data": [
+  {
+   "audit_id": 1,
+   "at": "2026-12-09T09:13:12.479825+00:00",
+   "actor": "deployer@example.com",
+   "effective_role": "REPORTING_ADMIN",
+   "action": "SUBMIT",
+   "entity_type": "submission",
+   "entity_id": "FIN-2026-09-V1",
+   "detail": {
+    "file": "FY26_P09_Finance_Pack_v1.xlsx",
+    "period": "2026-09",
+    "version": 1
+   }
+  }
+ ],
+ "note": null
+}

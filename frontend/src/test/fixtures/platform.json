@@ -1,0 +1,84 @@
+{
+ "source": "app",
+ "data": {
+  "host": null,
+  "groups": [
+   {
+    "title": "Databricks App",
+    "items": [
+     {
+      "label": "App",
+      "value": "stryker-uc13-finance-demand",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Unity Catalog",
+    "items": [
+     {
+      "label": "Schema",
+      "value": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand",
+      "url": null
+     },
+     {
+      "label": "Submissions volume",
+      "value": "stryker_uc13_finance_demand_files",
+      "url": null
+     },
+     {
+      "label": "Gold: forecast decomposition",
+      "value": "gold_forecast_decomposition",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Lakebase",
+    "items": [
+     {
+      "label": "Project",
+      "value": "stryker-demo",
+      "url": null
+     },
+     {
+      "label": "Branch / endpoint",
+      "value": "production / primary",
+      "url": null
+     },
+     {
+      "label": "Database / schema",
+      "value": "databricks_postgres / stryker_uc13_finance_demand",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Jobs & compute",
+    "items": [
+     {
+      "label": "Publish job",
+      "value": "stryker-uc13-finance-demand-publish",
+      "url": null
+     },
+     {
+      "label": "SQL warehouse",
+      "value": "-",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Genie",
+    "items": [
+     {
+      "label": "Genie space",
+      "value": "not used: analytics are governed app pages over gold",
+      "url": null
+     }
+    ]
+   }
+  ],
+  "note": "Links open in a new tab and use your own workspace permissions."
+ }
+}

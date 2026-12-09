@@ -1,0 +1,88 @@
+{
+ "source": "warehouse",
+ "data": {
+  "adjusted": true,
+  "filters": {},
+  "quarters": [
+   {
+    "quarter": "Q1",
+    "py_actual": 347240758.85,
+    "budget": 396754860.01,
+    "demand_plan": 393917380.64,
+    "fin_actual": 393917380.64,
+    "dp_vs_budget": -2837479.37,
+    "dp_vs_budget_pct": -0.007152,
+    "budget_vs_py": 49514101.16,
+    "budget_vs_py_pct": 0.142593,
+    "budget_phasing_pct": 0.239973,
+    "dp_phasing_pct": 0.24106,
+    "dp_growth_pct": 0.134421,
+    "verdict": "short of commitment"
+   },
+   {
+    "quarter": "Q2",
+    "py_actual": 359432214.64,
+    "budget": 411227321.92,
+    "demand_plan": 406202539.58,
+    "fin_actual": 406202539.58,
+    "dp_vs_budget": -5024782.34,
+    "dp_vs_budget_pct": -0.012219,
+    "budget_vs_py": 51795107.28,
+    "budget_vs_py_pct": 0.144103,
+    "budget_phasing_pct": 0.248726,
+    "dp_phasing_pct": 0.248578,
+    "dp_growth_pct": 0.130123,
+    "verdict": "short of commitment"
+   },
+   {
+    "quarter": "Q3",
+    "py_actual": 349775100.18,
+    "budget": 399292629.05,
+    "demand_plan": 392313617.26,
+    "fin_actual": 256765525.94,
+    "dp_vs_budget": -6979011.79,
+    "dp_vs_budget_pct": -0.017478,
+    "budget_vs_py": 49517528.87,
+    "budget_vs_py_pct": 0.14157,
+    "budget_phasing_pct": 0.241508,
+    "dp_phasing_pct": 0.240079,
+    "dp_growth_pct": 0.121617,
+    "verdict": "short of commitment"
+   },
+   {
+    "quarter": "Q4",
+    "py_actual": 393510896.54,
+    "budget": 446058476.71,
+    "demand_plan": 441668520.09,
+    "fin_actual": 0.0,
+    "dp_vs_budget": -4389956.62,
+    "dp_vs_budget_pct": -0.009842,
+    "budget_vs_py": 52547580.17,
+    "budget_vs_py_pct": 0.133535,
+    "budget_phasing_pct": 0.269793,
+    "dp_phasing_pct": 0.270282,
+    "dp_growth_pct": 0.122379,
+    "verdict": "short of commitment"
+   }
+  ],
+  "fy": {
+   "quarter": "FY",
+   "py_actual": 1449958970.21,
+   "budget": 1653333287.69,
+   "demand_plan": 1634102057.57,
+   "dp_vs_budget": -19231230.12,
+   "dp_vs_budget_pct": -0.011632,
+   "budget_vs_py": 203374317.48,
+   "budget_vs_py_pct": 0.140262,
+   "budget_phasing_pct": 1.0,
+   "dp_phasing_pct": 1.0,
+   "dp_growth_pct": 0.126999,
+   "lrfp_next_fy": 1804276003.53,
+   "next_year_growth_expectation": 0.104139
+  },
+  "published_period": "2026-08",
+  "publish_run_id": "synthetic",
+  "published_at": "2026-12-01T00:00:00"
+ },
+ "note": null
+}

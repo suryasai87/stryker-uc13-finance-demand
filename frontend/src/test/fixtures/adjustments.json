@@ -1,0 +1,190 @@
+{
+ "source": "warehouse",
+ "data": {
+  "submission_label": "L0",
+  "submission_id": "DP-2026-10",
+  "quarter": "Q4",
+  "quarters": [
+   "Q4"
+  ],
+  "filters": {},
+  "plan_without_adj": 431027315.43,
+  "adjustments": 10641204.66,
+  "plan_with_adj": 441668520.09,
+  "reconciles": true,
+  "by_context": [
+   {
+    "country_code": "CA",
+    "country": "Canada",
+    "bu_code": "JR",
+    "business_unit": "Joint Replacement",
+    "franchise": "Orthopaedics",
+    "plan_without_adj": 21946396.82,
+    "adjustments": 0.0,
+    "plan_with_adj": 21946396.82,
+    "records": 0
+   },
+   {
+    "country_code": "DE",
+    "country": "Germany",
+    "bu_code": "JR",
+    "business_unit": "Joint Replacement",
+    "franchise": "Orthopaedics",
+    "plan_without_adj": 41191708.55,
+    "adjustments": 0.0,
+    "plan_with_adj": 41191708.55,
+    "records": 0
+   },
+   {
+    "country_code": "GB",
+    "country": "United Kingdom",
+    "bu_code": "INST",
+    "business_unit": "Instruments",
+    "franchise": "MedSurg & Neurotechnology",
+    "plan_without_adj": 34746281.58,
+    "adjustments": 3741204.66,
+    "plan_with_adj": 38487486.24,
+    "records": 3
+   },
+   {
+    "country_code": "US",
+    "country": "United States",
+    "bu_code": "INST",
+    "business_unit": "Instruments",
+    "franchise": "MedSurg & Neurotechnology",
+    "plan_without_adj": 74992133.69,
+    "adjustments": 3150000.0,
+    "plan_with_adj": 78142133.69,
+    "records": 3
+   },
+   {
+    "country_code": "US",
+    "country": "United States",
+    "bu_code": "JR",
+    "business_unit": "Joint Replacement",
+    "franchise": "Orthopaedics",
+    "plan_without_adj": 159942234.37,
+    "adjustments": 3750000.0,
+    "plan_with_adj": 163692234.37,
+    "records": 3
+   },
+   {
+    "country_code": "US",
+    "country": "United States",
+    "bu_code": "TE",
+    "business_unit": "Trauma & Extremities",
+    "franchise": "Orthopaedics",
+    "plan_without_adj": 98208560.42,
+    "adjustments": 0.0,
+    "plan_with_adj": 98208560.42,
+    "records": 0
+   }
+  ],
+  "records": [
+   {
+    "adjustment_id": "ADJ-2026-10-GB-INST-10",
+    "month": "2026-10",
+    "market_code": "UKI",
+    "country": "United Kingdom",
+    "franchise": "MedSurg & Neurotechnology",
+    "business_unit": "Instruments",
+    "sku": null,
+    "amount": 1247068.22,
+    "reason": "NHS capital funding release (trust-level, no SKU detail)"
+   },
+   {
+    "adjustment_id": "ADJ-2026-10-US-INST-10",
+    "month": "2026-10",
+    "market_code": "US",
+    "country": "United States",
+    "franchise": "MedSurg & Neurotechnology",
+    "business_unit": "Instruments",
+    "sku": null,
+    "amount": 1050000.0,
+    "reason": "Capital equipment promotion - Q4 hospital budgets"
+   },
+   {
+    "adjustment_id": "ADJ-2026-10-US-JR-10",
+    "month": "2026-10",
+    "market_code": "US",
+    "country": "United States",
+    "franchise": "Orthopaedics",
+    "business_unit": "Joint Replacement",
+    "sku": null,
+    "amount": 1250000.0,
+    "reason": "ASC site-of-care conversion programme (not yet split to SKU)"
+   },
+   {
+    "adjustment_id": "ADJ-2026-10-GB-INST-11",
+    "month": "2026-11",
+    "market_code": "UKI",
+    "country": "United Kingdom",
+    "franchise": "MedSurg & Neurotechnology",
+    "business_unit": "Instruments",
+    "sku": null,
+    "amount": 1247068.22,
+    "reason": "NHS capital funding release (trust-level, no SKU detail)"
+   },
+   {
+    "adjustment_id": "ADJ-2026-10-US-INST-11",
+    "month": "2026-11",
+    "market_code": "US",
+    "country": "United States",
+    "franchise": "MedSurg & Neurotechnology",
+    "business_unit": "Instruments",
+    "sku": null,
+    "amount": 1050000.0,
+    "reason": "Capital equipment promotion - Q4 hospital budgets"
+   },
+   {
+    "adjustment_id": "ADJ-2026-10-US-JR-11",
+    "month": "2026-11",
+    "market_code": "US",
+    "country": "United States",
+    "franchise": "Orthopaedics",
+    "business_unit": "Joint Replacement",
+    "sku": null,
+    "amount": 1250000.0,
+    "reason": "ASC site-of-care conversion programme (not yet split to SKU)"
+   },
+   {
+    "adjustment_id": "ADJ-2026-10-GB-INST-12",
+    "month": "2026-12",
+    "market_code": "UKI",
+    "country": "United Kingdom",
+    "franchise": "MedSurg & Neurotechnology",
+    "business_unit": "Instruments",
+    "sku": null,
+    "amount": 1247068.22,
+    "reason": "NHS capital funding release (trust-level, no SKU detail)"
+   },
+   {
+    "adjustment_id": "ADJ-2026-10-US-INST-12",
+    "month": "2026-12",
+    "market_code": "US",
+    "country": "United States",
+    "franchise": "MedSurg & Neurotechnology",
+    "business_unit": "Instruments",
+    "sku": null,
+    "amount": 1050000.0,
+    "reason": "Capital equipment promotion - Q4 hospital budgets"
+   },
+   {
+    "adjustment_id": "ADJ-2026-10-US-JR-12",
+    "month": "2026-12",
+    "market_code": "US",
+    "country": "United States",
+    "franchise": "Orthopaedics",
+    "business_unit": "Joint Replacement",
+    "sku": null,
+    "amount": 1250000.0,
+    "reason": "ASC site-of-care conversion programme (not yet split to SKU)"
+   }
+  ],
+  "records_without_sku": 9,
+  "published_period": "2026-08",
+  "publish_run_id": "synthetic",
+  "published_at": "2026-12-01T00:00:00"
+ },
+ "note": null
+}

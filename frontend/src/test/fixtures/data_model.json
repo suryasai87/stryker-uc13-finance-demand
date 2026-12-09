@@ -1,0 +1,4974 @@
+{
+ "source": "warehouse+lakebase",
+ "data": {
+  "catalog": "serverless_stable_bico5u_catalog",
+  "schema": "stryker_uc13_finance_demand",
+  "schemas": [
+   {
+    "name": "bronze",
+    "layer": "bronze",
+    "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand",
+    "comment": "Bronze: source extracts and validated finance packs as landed, in source naming",
+    "tables": [
+     {
+      "table": "bronze.bronze_finance_workbook_rows",
+      "name": "bronze_finance_workbook_rows",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.bronze_finance_workbook_rows",
+      "layer": "bronze",
+      "comment": "Bronze: rows of each validated, cleansed monthly finance workbook as landed by the publish job (latest version per period, last two periods; originals and cleansed copies stay in the UC volume).",
+      "row_count": 39,
+      "domain": "finance",
+      "primary_key": [
+       "submission_id",
+       "worksheet",
+       "record_no"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "submission_id",
+        "type": "STRING",
+        "comment": "Finance submission id (Lakebase submission)"
+       },
+       {
+        "name": "version",
+        "type": "INT",
+        "comment": "Submission version for the period"
+       },
+       {
+        "name": "reporting_period",
+        "type": "STRING",
+        "comment": "Reporting month YYYY-MM of the workbook"
+       },
+       {
+        "name": "worksheet",
+        "type": "STRING",
+        "comment": "Canonical worksheet (Actuals, Budget, Projection, Finance Summary)"
+       },
+       {
+        "name": "record_no",
+        "type": "INT",
+        "comment": "Record number within the worksheet"
+       },
+       {
+        "name": "record_json",
+        "type": "STRING",
+        "comment": "Standardised record (codes resolved) as JSON"
+       },
+       {
+        "name": "landed_at",
+        "type": "TIMESTAMP",
+        "comment": "When the publish job landed the record"
+       }
+      ]
+     },
+     {
+      "table": "bronze.bronze_sales_fy2025",
+      "name": "bronze_sales_fy2025",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.bronze_sales_fy2025",
+      "layer": "bronze",
+      "comment": "Bronze: prior-year (FY2025) actual sales by ship-to country x material x posting period, as extracted from SAP ECC.",
+      "row_count": 96,
+      "domain": "sales",
+      "primary_key": [
+       "ship_to_country",
+       "material",
+       "posting_period"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "erp_company_code",
+        "type": "STRING",
+        "comment": "SAP company code (US01, CA01, DE01, GB01)"
+       },
+       {
+        "name": "ship_to_country",
+        "type": "STRING",
+        "comment": "Ship-to country ISO code as in SAP"
+       },
+       {
+        "name": "material",
+        "type": "STRING",
+        "comment": "SAP material number (SKU)"
+       },
+       {
+        "name": "fiscal_year",
+        "type": "INT",
+        "comment": "Fiscal year"
+       },
+       {
+        "name": "posting_period",
+        "type": "INT",
+        "comment": "Posting period 1-12"
+       },
+       {
+        "name": "net_revenue_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Net revenue in USD"
+       },
+       {
+        "name": "quantity_ea",
+        "type": "INT",
+        "comment": "Quantity in eaches"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system the record was extracted from"
+       },
+       {
+        "name": "loaded_at",
+        "type": "TIMESTAMP",
+        "comment": "When the record landed in bronze"
+       }
+      ]
+     },
+     {
+      "table": "bronze.bronze_sales_fy2026",
+      "name": "bronze_sales_fy2026",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.bronze_sales_fy2026",
+      "layer": "bronze",
+      "comment": "Bronze: current-year (FY2026) actual sales by ship-to country x material x posting period (closed through September), from SAP ECC.",
+      "row_count": 72,
+      "domain": "sales",
+      "primary_key": [
+       "ship_to_country",
+       "material",
+       "posting_period"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "erp_company_code",
+        "type": "STRING",
+        "comment": "SAP company code"
+       },
+       {
+        "name": "ship_to_country",
+        "type": "STRING",
+        "comment": "Ship-to country ISO code as in SAP"
+       },
+       {
+        "name": "material",
+        "type": "STRING",
+        "comment": "SAP material number (SKU)"
+       },
+       {
+        "name": "fiscal_year",
+        "type": "INT",
+        "comment": "Fiscal year"
+       },
+       {
+        "name": "posting_period",
+        "type": "INT",
+        "comment": "Posting period 1-12"
+       },
+       {
+        "name": "net_revenue_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Net revenue in USD"
+       },
+       {
+        "name": "quantity_ea",
+        "type": "INT",
+        "comment": "Quantity in eaches"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system the record was extracted from"
+       },
+       {
+        "name": "loaded_at",
+        "type": "TIMESTAMP",
+        "comment": "When the record landed in bronze"
+       }
+      ]
+     },
+     {
+      "table": "bronze.bronze_demand_plan",
+      "name": "bronze_demand_plan",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.bronze_demand_plan",
+      "layer": "bronze",
+      "comment": "Bronze: consensus demand-plan submissions from SAP IBP (three monthly cycles retained: forecast months only, actual months come from ERP sales).",
+      "row_count": 96,
+      "domain": "demand",
+      "primary_key": [
+       "submission_id",
+       "planning_market",
+       "material",
+       "period_month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "plan_version",
+        "type": "STRING",
+        "comment": "IBP plan version"
+       },
+       {
+        "name": "submission_id",
+        "type": "STRING",
+        "comment": "Demand-plan submission id (DP-YYYY-MM)"
+       },
+       {
+        "name": "cycle_month",
+        "type": "STRING",
+        "comment": "Planning cycle month"
+       },
+       {
+        "name": "cutoff_month",
+        "type": "STRING",
+        "comment": "Last actual month of the cycle (actualization cutoff)"
+       },
+       {
+        "name": "planning_market",
+        "type": "STRING",
+        "comment": "IBP planning market (US, Canada, DACH, UK&I)"
+       },
+       {
+        "name": "material",
+        "type": "STRING",
+        "comment": "Material / SKU"
+       },
+       {
+        "name": "period_month",
+        "type": "STRING",
+        "comment": "Forecast month YYYY-MM"
+       },
+       {
+        "name": "revenue_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Forecast revenue USD"
+       },
+       {
+        "name": "quantity_ea",
+        "type": "INT",
+        "comment": "Forecast units"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system the record was extracted from"
+       },
+       {
+        "name": "loaded_at",
+        "type": "TIMESTAMP",
+        "comment": "When the record landed in bronze"
+       }
+      ]
+     },
+     {
+      "table": "bronze.bronze_forecast_adjustments",
+      "name": "bronze_forecast_adjustments",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.bronze_forecast_adjustments",
+      "layer": "bronze",
+      "comment": "Bronze: business-driven demand-plan adjustments by market x franchise x business unit with no SKU detail (SAP IBP overlay).",
+      "row_count": 36,
+      "domain": "demand",
+      "primary_key": [
+       "adjustment_id"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "adjustment_id",
+        "type": "STRING",
+        "comment": "Adjustment record id"
+       },
+       {
+        "name": "plan_version",
+        "type": "STRING",
+        "comment": "IBP plan version"
+       },
+       {
+        "name": "submission_id",
+        "type": "STRING",
+        "comment": "Demand-plan submission id"
+       },
+       {
+        "name": "planning_market",
+        "type": "STRING",
+        "comment": "IBP planning market"
+       },
+       {
+        "name": "franchise",
+        "type": "STRING",
+        "comment": "Franchise as named in IBP (Ortho, MedSurg)"
+       },
+       {
+        "name": "business_unit",
+        "type": "STRING",
+        "comment": "Business unit as named in IBP (JR, INSTR)"
+       },
+       {
+        "name": "material",
+        "type": "STRING",
+        "comment": "SKU if known (null: market-level adjustment)"
+       },
+       {
+        "name": "period_month",
+        "type": "STRING",
+        "comment": "Month YYYY-MM"
+       },
+       {
+        "name": "adjustment_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Adjustment revenue USD"
+       },
+       {
+        "name": "reason",
+        "type": "STRING",
+        "comment": "Business reason for the adjustment"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system the record was extracted from"
+       },
+       {
+        "name": "loaded_at",
+        "type": "TIMESTAMP",
+        "comment": "When the record landed in bronze"
+       }
+      ]
+     },
+     {
+      "table": "bronze.bronze_budget",
+      "name": "bronze_budget",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.bronze_budget",
+      "layer": "bronze",
+      "comment": "Bronze: approved FY2026 annual operating plan (budget) with monthly phasing by entity country x business unit, from Anaplan (historical BU names).",
+      "row_count": 72,
+      "domain": "finplan",
+      "primary_key": [
+       "entity_country",
+       "business_unit",
+       "period_month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "plan_version",
+        "type": "STRING",
+        "comment": "Budget version"
+       },
+       {
+        "name": "entity_country",
+        "type": "STRING",
+        "comment": "Country as named in Anaplan (USA, UK ...)"
+       },
+       {
+        "name": "business_unit",
+        "type": "STRING",
+        "comment": "BU as named in Anaplan (Joint Repl., Surgical Instruments ...)"
+       },
+       {
+        "name": "period_month",
+        "type": "STRING",
+        "comment": "Month YYYY-MM"
+       },
+       {
+        "name": "net_sales_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Budget net sales USD"
+       },
+       {
+        "name": "vmc_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Budget variable manufacturing cost USD"
+       },
+       {
+        "name": "cts_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Budget cost to serve USD"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system the record was extracted from"
+       },
+       {
+        "name": "loaded_at",
+        "type": "TIMESTAMP",
+        "comment": "When the record landed in bronze"
+       }
+      ]
+     },
+     {
+      "table": "bronze.bronze_lrfp",
+      "name": "bronze_lrfp",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.bronze_lrfp",
+      "layer": "bronze",
+      "comment": "Bronze: Long Range Financial Plan (FY2026-FY2028) net sales targets and growth assumptions by country x business unit.",
+      "row_count": 18,
+      "domain": "finplan",
+      "primary_key": [
+       "country",
+       "business_unit",
+       "fiscal_year"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "plan_version",
+        "type": "STRING",
+        "comment": "LRFP version"
+       },
+       {
+        "name": "country",
+        "type": "STRING",
+        "comment": "Country code"
+       },
+       {
+        "name": "business_unit",
+        "type": "STRING",
+        "comment": "Business unit short code"
+       },
+       {
+        "name": "fiscal_year",
+        "type": "INT",
+        "comment": "Fiscal year"
+       },
+       {
+        "name": "net_sales_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "LRFP net sales target USD"
+       },
+       {
+        "name": "growth_assumption",
+        "type": "DECIMAL(9,4)",
+        "comment": "Growth assumption vs prior year"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system the record was extracted from"
+       },
+       {
+        "name": "loaded_at",
+        "type": "TIMESTAMP",
+        "comment": "When the record landed in bronze"
+       }
+      ]
+     },
+     {
+      "table": "bronze.bronze_inventory",
+      "name": "bronze_inventory",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.bronze_inventory",
+      "layer": "bronze",
+      "comment": "Bronze: month-end inventory by plant x material with stock classification (FG / WIP / raw), from SAP ECC MM.",
+      "row_count": 50,
+      "domain": "inventory",
+      "primary_key": [
+       "plant",
+       "material",
+       "snapshot_month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "plant",
+        "type": "STRING",
+        "comment": "Plant code"
+       },
+       {
+        "name": "material",
+        "type": "STRING",
+        "comment": "Material / SKU"
+       },
+       {
+        "name": "snapshot_month",
+        "type": "STRING",
+        "comment": "Month-end YYYY-MM"
+       },
+       {
+        "name": "fg_value_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Finished goods value USD"
+       },
+       {
+        "name": "wip_value_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Work-in-progress value USD"
+       },
+       {
+        "name": "raw_value_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Raw material value USD"
+       },
+       {
+        "name": "fg_qty",
+        "type": "INT",
+        "comment": "Finished goods quantity"
+       },
+       {
+        "name": "wip_qty",
+        "type": "INT",
+        "comment": "WIP quantity"
+       },
+       {
+        "name": "raw_qty",
+        "type": "INT",
+        "comment": "Raw material quantity"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system the record was extracted from"
+       },
+       {
+        "name": "loaded_at",
+        "type": "TIMESTAMP",
+        "comment": "When the record landed in bronze"
+       }
+      ]
+     },
+     {
+      "table": "bronze.bronze_eo_inventory",
+      "name": "bronze_eo_inventory",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.bronze_eo_inventory",
+      "layer": "bronze",
+      "comment": "Bronze: excess & obsolete inventory exposure and provision by material x month-end (Controllership reserve review).",
+      "row_count": 50,
+      "domain": "inventory",
+      "primary_key": [
+       "material",
+       "snapshot_month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "material",
+        "type": "STRING",
+        "comment": "Material / SKU"
+       },
+       {
+        "name": "snapshot_month",
+        "type": "STRING",
+        "comment": "Month-end YYYY-MM"
+       },
+       {
+        "name": "excess_value_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Excess inventory value USD"
+       },
+       {
+        "name": "obsolete_value_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Obsolete inventory value USD"
+       },
+       {
+        "name": "provision_value_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "E&O provision USD"
+       },
+       {
+        "name": "reserve_class",
+        "type": "STRING",
+        "comment": "Reserve review class"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system the record was extracted from"
+       },
+       {
+        "name": "loaded_at",
+        "type": "TIMESTAMP",
+        "comment": "When the record landed in bronze"
+       }
+      ]
+     },
+     {
+      "table": "bronze.bronze_backorders",
+      "name": "bronze_backorders",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.bronze_backorders",
+      "layer": "bronze",
+      "comment": "Bronze: open customer backorders at month-end by ship-to country x material, from SAP ECC SD.",
+      "row_count": 72,
+      "domain": "service",
+      "primary_key": [
+       "ship_to_country",
+       "material",
+       "snapshot_month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "ship_to_country",
+        "type": "STRING",
+        "comment": "Ship-to country ISO code"
+       },
+       {
+        "name": "material",
+        "type": "STRING",
+        "comment": "Material / SKU"
+       },
+       {
+        "name": "snapshot_month",
+        "type": "STRING",
+        "comment": "Month-end YYYY-MM"
+       },
+       {
+        "name": "open_qty",
+        "type": "INT",
+        "comment": "Open backorder quantity"
+       },
+       {
+        "name": "open_value_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Open backorder value USD"
+       },
+       {
+        "name": "open_lines",
+        "type": "INT",
+        "comment": "Open order lines"
+       },
+       {
+        "name": "avg_days_late",
+        "type": "DECIMAL(9,1)",
+        "comment": "Average days late of open lines"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system the record was extracted from"
+       },
+       {
+        "name": "loaded_at",
+        "type": "TIMESTAMP",
+        "comment": "When the record landed in bronze"
+       }
+      ]
+     },
+     {
+      "table": "bronze.bronze_planning_performance",
+      "name": "bronze_planning_performance",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.bronze_planning_performance",
+      "layer": "bronze",
+      "comment": "Bronze: demand-planning performance components (lag-1 forecast vs actual units, NRP accuracy) by planning BU x month, from SAP IBP analytics.",
+      "row_count": 27,
+      "domain": "demand",
+      "primary_key": [
+       "planning_bu",
+       "period_month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "planning_bu",
+        "type": "STRING",
+        "comment": "Planning BU (JR, T&E, INSTR)"
+       },
+       {
+        "name": "period_month",
+        "type": "STRING",
+        "comment": "Month YYYY-MM"
+       },
+       {
+        "name": "actual_units",
+        "type": "INT",
+        "comment": "Actual units"
+       },
+       {
+        "name": "forecast_units_lag1",
+        "type": "INT",
+        "comment": "Lag-1 forecast units"
+       },
+       {
+        "name": "abs_error_units",
+        "type": "INT",
+        "comment": "Sum of absolute item-level forecast errors (units)"
+       },
+       {
+        "name": "nrp_accuracy_pct",
+        "type": "DECIMAL(9,4)",
+        "comment": "Net requirements plan accuracy (0-1)"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system the record was extracted from"
+       },
+       {
+        "name": "loaded_at",
+        "type": "TIMESTAMP",
+        "comment": "When the record landed in bronze"
+       }
+      ]
+     },
+     {
+      "table": "bronze.bronze_product_master",
+      "name": "bronze_product_master",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.bronze_product_master",
+      "layer": "bronze",
+      "comment": "Bronze: product master (SKU, product hierarchy, franchise and BU attributes) from SAP MDG.",
+      "row_count": 5,
+      "domain": "reference",
+      "primary_key": [
+       "material"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "material",
+        "type": "STRING",
+        "comment": "Material / SKU"
+       },
+       {
+        "name": "description",
+        "type": "STRING",
+        "comment": "Material description"
+       },
+       {
+        "name": "product_line",
+        "type": "STRING",
+        "comment": "Product line"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "BU short code as in MDG (JR, T&E, INSTR)"
+       },
+       {
+        "name": "franchise",
+        "type": "STRING",
+        "comment": "Franchise as in MDG (Ortho, MedSurg)"
+       },
+       {
+        "name": "launch_date",
+        "type": "STRING",
+        "comment": "Launch date"
+       },
+       {
+        "name": "lifecycle_status",
+        "type": "STRING",
+        "comment": "Lifecycle status"
+       },
+       {
+        "name": "plant",
+        "type": "STRING",
+        "comment": "Primary manufacturing plant"
+       },
+       {
+        "name": "list_price_usd",
+        "type": "DECIMAL(18,2)",
+        "comment": "List price USD"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system the record was extracted from"
+       },
+       {
+        "name": "loaded_at",
+        "type": "TIMESTAMP",
+        "comment": "When the record landed in bronze"
+       }
+      ]
+     },
+     {
+      "table": "bronze.bronze_npi_register",
+      "name": "bronze_npi_register",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.bronze_npi_register",
+      "layer": "bronze",
+      "comment": "Bronze: New Product Introduction register (identification and classification of NPIs, NPI window).",
+      "row_count": 2,
+      "domain": "reference",
+      "primary_key": [
+       "material"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "material",
+        "type": "STRING",
+        "comment": "Material / SKU"
+       },
+       {
+        "name": "launch_date",
+        "type": "STRING",
+        "comment": "Launch date"
+       },
+       {
+        "name": "classification",
+        "type": "STRING",
+        "comment": "NPI classification label"
+       },
+       {
+        "name": "npi_window_end",
+        "type": "STRING",
+        "comment": "End of the NPI window"
+       },
+       {
+        "name": "launch_markets",
+        "type": "STRING",
+        "comment": "Launch markets"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system the record was extracted from"
+       },
+       {
+        "name": "loaded_at",
+        "type": "TIMESTAMP",
+        "comment": "When the record landed in bronze"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "silver",
+    "layer": "silver",
+    "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand",
+    "comment": "Silver: conformed through the approved central mapping repository",
+    "tables": [
+     {
+      "table": "silver.silver_dim_geography",
+      "name": "silver_dim_geography",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_dim_geography",
+      "layer": "silver",
+      "comment": "Silver: conformed geography hierarchy region > country > market.",
+      "row_count": 4,
+      "domain": "reference",
+      "primary_key": [
+       "country_code"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "country",
+        "type": "STRING",
+        "comment": "Country name"
+       },
+       {
+        "name": "region_code",
+        "type": "STRING",
+        "comment": "Canonical region code (AMER, EMEA)"
+       },
+       {
+        "name": "region",
+        "type": "STRING",
+        "comment": "Region name"
+       },
+       {
+        "name": "market_code",
+        "type": "STRING",
+        "comment": "Market code"
+       },
+       {
+        "name": "market",
+        "type": "STRING",
+        "comment": "Market name"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_dim_product",
+      "name": "silver_dim_product",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_dim_product",
+      "layer": "silver",
+      "comment": "Silver: conformed product hierarchy SKU > product line > business unit > franchise, with Base / NPI classification.",
+      "row_count": 5,
+      "domain": "reference",
+      "primary_key": [
+       "sku"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "sku",
+        "type": "STRING",
+        "comment": "Material / SKU (product master key)"
+       },
+       {
+        "name": "description",
+        "type": "STRING",
+        "comment": "SKU description"
+       },
+       {
+        "name": "product_line",
+        "type": "STRING",
+        "comment": "Product line"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "business_unit",
+        "type": "STRING",
+        "comment": "Business unit name"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "franchise",
+        "type": "STRING",
+        "comment": "Franchise name"
+       },
+       {
+        "name": "segment",
+        "type": "STRING",
+        "comment": "BASE or NPI (NPI register via SEGMENT mapping)"
+       },
+       {
+        "name": "launch_date",
+        "type": "STRING",
+        "comment": "Launch date"
+       },
+       {
+        "name": "npi_window_end",
+        "type": "STRING",
+        "comment": "End of NPI window (null for base business)"
+       },
+       {
+        "name": "plant",
+        "type": "STRING",
+        "comment": "Primary plant"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_dim_calendar",
+      "name": "silver_dim_calendar",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_dim_calendar",
+      "layer": "silver",
+      "comment": "Silver: fiscal calendar FY2025-FY2026 (fiscal year = calendar year) with quarters and ERP close status.",
+      "row_count": 24,
+      "domain": "reference",
+      "primary_key": [
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "fiscal_year",
+        "type": "INT",
+        "comment": "Fiscal year"
+       },
+       {
+        "name": "quarter",
+        "type": "STRING",
+        "comment": "Fiscal quarter Q1-Q4"
+       },
+       {
+        "name": "month_num",
+        "type": "INT",
+        "comment": "Month number"
+       },
+       {
+        "name": "month_name",
+        "type": "STRING",
+        "comment": "Month abbreviation"
+       },
+       {
+        "name": "days_in_month",
+        "type": "INT",
+        "comment": "Calendar days"
+       },
+       {
+        "name": "erp_closed",
+        "type": "BOOLEAN",
+        "comment": "ERP month closed"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_ref_business_mapping",
+      "name": "silver_ref_business_mapping",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_ref_business_mapping",
+      "layer": "silver",
+      "comment": "Silver: snapshot of the approved central business mappings (system of record in Lakebase) applied by the latest publish run.",
+      "row_count": 82,
+      "domain": "mapping",
+      "primary_key": [
+       "mapping_type",
+       "source_value"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "mapping_id",
+        "type": "BIGINT",
+        "comment": "Lakebase mapping entry id"
+       },
+       {
+        "name": "mapping_type",
+        "type": "STRING",
+        "comment": "Mapping type (HEADER, COUNTRY, BUSINESS_UNIT ...)"
+       },
+       {
+        "name": "source_value",
+        "type": "STRING",
+        "comment": "Source value / alias"
+       },
+       {
+        "name": "canonical_value",
+        "type": "STRING",
+        "comment": "Approved canonical value"
+       },
+       {
+        "name": "canonical_code",
+        "type": "STRING",
+        "comment": "Canonical code"
+       },
+       {
+        "name": "parent_code",
+        "type": "STRING",
+        "comment": "Parent in the hierarchy"
+       },
+       {
+        "name": "is_canonical",
+        "type": "BOOLEAN",
+        "comment": "Row is the canonical value itself"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Where the naming convention comes from"
+       },
+       {
+        "name": "approved_by",
+        "type": "STRING",
+        "comment": "Approver"
+       },
+       {
+        "name": "approved_at",
+        "type": "STRING",
+        "comment": "Approval timestamp"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_ref_kpi_definition",
+      "name": "silver_ref_kpi_definition",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_ref_kpi_definition",
+      "layer": "silver",
+      "comment": "Silver: governed KPI and \u00a79 business-calculation definitions (one implementation: uc13.calc).",
+      "row_count": 26,
+      "domain": "mapping",
+      "primary_key": [
+       "kpi_code"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "kpi_code",
+        "type": "STRING",
+        "comment": "KPI code"
+       },
+       {
+        "name": "kpi_name",
+        "type": "STRING",
+        "comment": "KPI name"
+       },
+       {
+        "name": "category",
+        "type": "STRING",
+        "comment": "Category"
+       },
+       {
+        "name": "definition",
+        "type": "STRING",
+        "comment": "Business definition"
+       },
+       {
+        "name": "formula",
+        "type": "STRING",
+        "comment": "Calculation"
+       },
+       {
+        "name": "aggregation_rule",
+        "type": "STRING",
+        "comment": "Aggregation rule (additive / stock / ratio)"
+       },
+       {
+        "name": "grain",
+        "type": "STRING",
+        "comment": "Native grain"
+       },
+       {
+        "name": "comparisons",
+        "type": "STRING",
+        "comment": "Applicable comparisons"
+       },
+       {
+        "name": "target",
+        "type": "DOUBLE",
+        "comment": "Target where applicable"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_fin_actuals_fy2025",
+      "name": "silver_fin_actuals_fy2025",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_fin_actuals_fy2025",
+      "layer": "silver",
+      "comment": "Silver: validated prior-year (FY2025) finance actuals by country x BU x month (net sales, VMC, CTS).",
+      "row_count": 72,
+      "domain": "finance",
+      "primary_key": [
+       "country_code",
+       "bu_code",
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "gross_sales",
+        "type": "DECIMAL(18,2)",
+        "comment": "Gross sales USD"
+       },
+       {
+        "name": "deductions",
+        "type": "DECIMAL(18,2)",
+        "comment": "Sales deductions USD"
+       },
+       {
+        "name": "net_sales",
+        "type": "DECIMAL(18,2)",
+        "comment": "Net sales USD"
+       },
+       {
+        "name": "vmc",
+        "type": "DECIMAL(18,2)",
+        "comment": "Variable manufacturing cost USD"
+       },
+       {
+        "name": "cts",
+        "type": "DECIMAL(18,2)",
+        "comment": "Cost to serve USD"
+       },
+       {
+        "name": "source_submission_id",
+        "type": "STRING",
+        "comment": "Finance submission that published the row"
+       },
+       {
+        "name": "published_period",
+        "type": "STRING",
+        "comment": "Period published"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_fin_actuals_fy2026",
+      "name": "silver_fin_actuals_fy2026",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_fin_actuals_fy2026",
+      "layer": "silver",
+      "comment": "Silver: validated FY2026 finance actuals by country x BU x month, MERGEd per published finance pack (the trusted financial dataset).",
+      "row_count": 48,
+      "domain": "finance",
+      "primary_key": [
+       "country_code",
+       "bu_code",
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "gross_sales",
+        "type": "DECIMAL(18,2)",
+        "comment": "Gross sales USD"
+       },
+       {
+        "name": "deductions",
+        "type": "DECIMAL(18,2)",
+        "comment": "Sales deductions USD"
+       },
+       {
+        "name": "net_sales",
+        "type": "DECIMAL(18,2)",
+        "comment": "Net sales USD"
+       },
+       {
+        "name": "vmc",
+        "type": "DECIMAL(18,2)",
+        "comment": "Variable manufacturing cost USD"
+       },
+       {
+        "name": "cts",
+        "type": "DECIMAL(18,2)",
+        "comment": "Cost to serve USD"
+       },
+       {
+        "name": "source_submission_id",
+        "type": "STRING",
+        "comment": "Finance submission that published the row"
+       },
+       {
+        "name": "published_period",
+        "type": "STRING",
+        "comment": "Period published"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_fin_budget",
+      "name": "silver_fin_budget",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_fin_budget",
+      "layer": "silver",
+      "comment": "Silver: approved FY2026 budget with monthly phasing, conformed to canonical country / BU.",
+      "row_count": 72,
+      "domain": "finplan",
+      "primary_key": [
+       "country_code",
+       "bu_code",
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "region_code",
+        "type": "STRING",
+        "comment": "Canonical region code (AMER, EMEA)"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "net_sales",
+        "type": "DECIMAL(18,2)",
+        "comment": "Budget net sales USD"
+       },
+       {
+        "name": "vmc",
+        "type": "DECIMAL(18,2)",
+        "comment": "Budget VMC USD"
+       },
+       {
+        "name": "cts",
+        "type": "DECIMAL(18,2)",
+        "comment": "Budget CTS USD"
+       },
+       {
+        "name": "plan_version",
+        "type": "STRING",
+        "comment": "Budget version"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_fin_projection",
+      "name": "silver_fin_projection",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_fin_projection",
+      "layer": "silver",
+      "comment": "Silver: latest financial projection by country x BU x month, MERGEd from each published finance pack (months after its period).",
+      "row_count": 72,
+      "domain": "finplan",
+      "primary_key": [
+       "country_code",
+       "bu_code",
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "net_sales",
+        "type": "DECIMAL(18,2)",
+        "comment": "Projected net sales USD"
+       },
+       {
+        "name": "vmc",
+        "type": "DECIMAL(18,2)",
+        "comment": "Projected VMC USD"
+       },
+       {
+        "name": "cts",
+        "type": "DECIMAL(18,2)",
+        "comment": "Projected CTS USD"
+       },
+       {
+        "name": "projection_version",
+        "type": "STRING",
+        "comment": "Finance pack that set the projection"
+       },
+       {
+        "name": "source_submission_id",
+        "type": "STRING",
+        "comment": "Finance submission id"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_lrfp",
+      "name": "silver_lrfp",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_lrfp",
+      "layer": "silver",
+      "comment": "Silver: Long Range Financial Plan targets conformed to canonical country / BU.",
+      "row_count": 18,
+      "domain": "finplan",
+      "primary_key": [
+       "country_code",
+       "bu_code",
+       "fiscal_year"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "fiscal_year",
+        "type": "INT",
+        "comment": "Fiscal year"
+       },
+       {
+        "name": "net_sales",
+        "type": "DECIMAL(18,2)",
+        "comment": "LRFP net sales USD"
+       },
+       {
+        "name": "growth_assumption",
+        "type": "DECIMAL(9,4)",
+        "comment": "Growth assumption"
+       },
+       {
+        "name": "plan_version",
+        "type": "STRING",
+        "comment": "LRFP version"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_sales_fy2025",
+      "name": "silver_sales_fy2025",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_sales_fy2025",
+      "layer": "silver",
+      "comment": "Silver: FY2025 actual sales conformed to canonical country, SKU, BU, franchise and Base / NPI segment.",
+      "row_count": 96,
+      "domain": "sales",
+      "primary_key": [
+       "country_code",
+       "sku",
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "sku",
+        "type": "STRING",
+        "comment": "Material / SKU (product master key)"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "segment",
+        "type": "STRING",
+        "comment": "BASE or NPI"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "revenue",
+        "type": "DECIMAL(18,2)",
+        "comment": "Net revenue USD"
+       },
+       {
+        "name": "units",
+        "type": "INT",
+        "comment": "Units"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_sales_fy2026",
+      "name": "silver_sales_fy2026",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_sales_fy2026",
+      "layer": "silver",
+      "comment": "Silver: FY2026 actual sales conformed to canonical country, SKU, BU, franchise and Base / NPI segment.",
+      "row_count": 72,
+      "domain": "sales",
+      "primary_key": [
+       "country_code",
+       "sku",
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "sku",
+        "type": "STRING",
+        "comment": "Material / SKU (product master key)"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "segment",
+        "type": "STRING",
+        "comment": "BASE or NPI"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "revenue",
+        "type": "DECIMAL(18,2)",
+        "comment": "Net revenue USD"
+       },
+       {
+        "name": "units",
+        "type": "INT",
+        "comment": "Units"
+       },
+       {
+        "name": "source_system",
+        "type": "STRING",
+        "comment": "Source system"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_demand_plan",
+      "name": "silver_demand_plan",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_demand_plan",
+      "layer": "silver",
+      "comment": "Silver: demand-plan submissions (L0 / L1 / L2 history) conformed to canonical hierarchy, with cycle and actualization cutoff retained.",
+      "row_count": 96,
+      "domain": "demand",
+      "primary_key": [
+       "submission_id",
+       "country_code",
+       "sku",
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "submission_id",
+        "type": "STRING",
+        "comment": "Demand-plan submission id"
+       },
+       {
+        "name": "cycle_month",
+        "type": "STRING",
+        "comment": "Planning cycle month"
+       },
+       {
+        "name": "cutoff_month",
+        "type": "STRING",
+        "comment": "Actualization cutoff (last actual month)"
+       },
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "market_code",
+        "type": "STRING",
+        "comment": "Market code"
+       },
+       {
+        "name": "sku",
+        "type": "STRING",
+        "comment": "Material / SKU (product master key)"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "segment",
+        "type": "STRING",
+        "comment": "BASE or NPI"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "revenue",
+        "type": "DECIMAL(18,2)",
+        "comment": "Forecast revenue USD"
+       },
+       {
+        "name": "units",
+        "type": "INT",
+        "comment": "Forecast units"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_forecast_adjustments",
+      "name": "silver_forecast_adjustments",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_forecast_adjustments",
+      "layer": "silver",
+      "comment": "Silver: forecast adjustments kept at market x franchise x BU reporting context (no SKU), never dropped by product joins.",
+      "row_count": 36,
+      "domain": "demand",
+      "primary_key": [
+       "adjustment_id"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "adjustment_id",
+        "type": "STRING",
+        "comment": "Adjustment id"
+       },
+       {
+        "name": "submission_id",
+        "type": "STRING",
+        "comment": "Demand-plan submission id"
+       },
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "market_code",
+        "type": "STRING",
+        "comment": "Market code"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "sku",
+        "type": "STRING",
+        "comment": "SKU if known (null for market-level adjustments)"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "amount",
+        "type": "DECIMAL(18,2)",
+        "comment": "Adjustment revenue USD"
+       },
+       {
+        "name": "reason",
+        "type": "STRING",
+        "comment": "Business reason"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_inventory_position",
+      "name": "silver_inventory_position",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_inventory_position",
+      "layer": "silver",
+      "comment": "Silver: inventory position by SKU x month-end integrating stock classification and E&O exposure (gross, provision, net).",
+      "row_count": 50,
+      "domain": "inventory",
+      "primary_key": [
+       "sku",
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "sku",
+        "type": "STRING",
+        "comment": "Material / SKU (product master key)"
+       },
+       {
+        "name": "plant",
+        "type": "STRING",
+        "comment": "Plant"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "fg_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "Finished goods USD"
+       },
+       {
+        "name": "wip_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "WIP USD"
+       },
+       {
+        "name": "raw_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "Raw material USD"
+       },
+       {
+        "name": "gross_inventory",
+        "type": "DECIMAL(18,2)",
+        "comment": "Gross inventory USD"
+       },
+       {
+        "name": "excess_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "Excess USD"
+       },
+       {
+        "name": "obsolete_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "Obsolete USD"
+       },
+       {
+        "name": "eo_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "Excess + obsolete USD"
+       },
+       {
+        "name": "provision_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "E&O provision USD"
+       },
+       {
+        "name": "net_inventory",
+        "type": "DECIMAL(18,2)",
+        "comment": "Gross less provision USD"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_backorders",
+      "name": "silver_backorders",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_backorders",
+      "layer": "silver",
+      "comment": "Silver: open backorders conformed to canonical country / SKU / BU.",
+      "row_count": 72,
+      "domain": "service",
+      "primary_key": [
+       "country_code",
+       "sku",
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "sku",
+        "type": "STRING",
+        "comment": "Material / SKU (product master key)"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "open_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "Open backorder value USD"
+       },
+       {
+        "name": "open_qty",
+        "type": "INT",
+        "comment": "Open quantity"
+       },
+       {
+        "name": "open_lines",
+        "type": "INT",
+        "comment": "Open lines"
+       },
+       {
+        "name": "avg_days_late",
+        "type": "DECIMAL(9,1)",
+        "comment": "Average days late"
+       }
+      ]
+     },
+     {
+      "table": "silver.silver_planning_performance",
+      "name": "silver_planning_performance",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.silver_planning_performance",
+      "layer": "silver",
+      "comment": "Silver: planning performance components by canonical BU x month (accuracy and bias are computed from these in uc13.calc).",
+      "row_count": 27,
+      "domain": "demand",
+      "primary_key": [
+       "bu_code",
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "actual_units",
+        "type": "INT",
+        "comment": "Actual units"
+       },
+       {
+        "name": "forecast_units",
+        "type": "INT",
+        "comment": "Lag-1 forecast units"
+       },
+       {
+        "name": "abs_error_units",
+        "type": "INT",
+        "comment": "Sum of absolute errors"
+       },
+       {
+        "name": "nrp_accuracy",
+        "type": "DECIMAL(9,4)",
+        "comment": "NRP accuracy (0-1)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "gold",
+    "layer": "gold",
+    "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand",
+    "comment": "Gold: decision-ready analytics rebuilt by each successful publish; DQ results and publish runs",
+    "tables": [
+     {
+      "table": "gold.gold_business_performance_monthly",
+      "name": "gold_business_performance_monthly",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.gold_business_performance_monthly",
+      "layer": "gold",
+      "comment": "Gold: integrated financial + demand view by country x BU x month (validated finance actuals, budget, projection, PY, ERP actuals, L0 demand plan, adjustments, backorders).",
+      "row_count": 72,
+      "domain": "performance",
+      "primary_key": [
+       "country_code",
+       "bu_code",
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "region_code",
+        "type": "STRING",
+        "comment": "Canonical region code (AMER, EMEA)"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "quarter",
+        "type": "STRING",
+        "comment": "Quarter"
+       },
+       {
+        "name": "fin_net_sales_actual",
+        "type": "DECIMAL(18,2)",
+        "comment": "Validated finance net sales (months <= published period)"
+       },
+       {
+        "name": "fin_vmc_actual",
+        "type": "DECIMAL(18,2)",
+        "comment": "Validated VMC"
+       },
+       {
+        "name": "fin_cts_actual",
+        "type": "DECIMAL(18,2)",
+        "comment": "Validated CTS"
+       },
+       {
+        "name": "py_net_sales",
+        "type": "DECIMAL(18,2)",
+        "comment": "Prior-year net sales same month"
+       },
+       {
+        "name": "py_vmc",
+        "type": "DECIMAL(18,2)",
+        "comment": "Prior-year VMC"
+       },
+       {
+        "name": "py_cts",
+        "type": "DECIMAL(18,2)",
+        "comment": "Prior-year CTS"
+       },
+       {
+        "name": "py_units",
+        "type": "INT",
+        "comment": "Prior-year units (ERP)"
+       },
+       {
+        "name": "budget_net_sales",
+        "type": "DECIMAL(18,2)",
+        "comment": "Budget net sales"
+       },
+       {
+        "name": "budget_vmc",
+        "type": "DECIMAL(18,2)",
+        "comment": "Budget VMC"
+       },
+       {
+        "name": "budget_cts",
+        "type": "DECIMAL(18,2)",
+        "comment": "Budget CTS"
+       },
+       {
+        "name": "projection_net_sales",
+        "type": "DECIMAL(18,2)",
+        "comment": "Financial projection net sales"
+       },
+       {
+        "name": "erp_sales_actual",
+        "type": "DECIMAL(18,2)",
+        "comment": "ERP actual sales (operational)"
+       },
+       {
+        "name": "erp_units_actual",
+        "type": "INT",
+        "comment": "ERP actual units"
+       },
+       {
+        "name": "demand_plan_l0",
+        "type": "DECIMAL(18,2)",
+        "comment": "L0 demand plan revenue (actual months = ERP actuals), excl. adjustments"
+       },
+       {
+        "name": "demand_plan_l0_units",
+        "type": "INT",
+        "comment": "L0 demand plan units"
+       },
+       {
+        "name": "adjustments_l0",
+        "type": "DECIMAL(18,2)",
+        "comment": "L0 forecast adjustments (forecast months)"
+       },
+       {
+        "name": "backorder_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "Open backorder value at month-end"
+       },
+       {
+        "name": "is_fin_actual",
+        "type": "BOOLEAN",
+        "comment": "Month is a published finance actual"
+       },
+       {
+        "name": "is_erp_actual",
+        "type": "BOOLEAN",
+        "comment": "Month is an ERP actual in L0"
+       },
+       {
+        "name": "published_period",
+        "type": "STRING",
+        "comment": "Finance period this gold output was published for (last successfully validated period)"
+       },
+       {
+        "name": "publish_run_id",
+        "type": "STRING",
+        "comment": "Publish job run id that produced this row (lineage to ops_publish_runs)"
+       },
+       {
+        "name": "published_at",
+        "type": "TIMESTAMP",
+        "comment": "When the publish job wrote this output (data freshness)"
+       }
+      ]
+     },
+     {
+      "table": "gold.gold_ops_performance_monthly",
+      "name": "gold_ops_performance_monthly",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.gold_ops_performance_monthly",
+      "layer": "gold",
+      "comment": "Gold: operational KPIs by BU x month-end: gross / net inventory, E&O, days in inventory, backorder % of sales, forecast accuracy, bias, NRP accuracy.",
+      "row_count": 30,
+      "domain": "performance",
+      "primary_key": [
+       "bu_code",
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "gross_inventory",
+        "type": "DECIMAL(18,2)",
+        "comment": "Gross inventory USD"
+       },
+       {
+        "name": "provision_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "E&O provision USD"
+       },
+       {
+        "name": "net_inventory",
+        "type": "DECIMAL(18,2)",
+        "comment": "Net inventory USD"
+       },
+       {
+        "name": "excess_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "Excess USD"
+       },
+       {
+        "name": "obsolete_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "Obsolete USD"
+       },
+       {
+        "name": "eo_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "E&O exposure USD"
+       },
+       {
+        "name": "vmc_t3m",
+        "type": "DECIMAL(18,2)",
+        "comment": "Validated VMC over the trailing 3 months (null until finance publishes the months)"
+       },
+       {
+        "name": "days_t3m",
+        "type": "INT",
+        "comment": "Days in the trailing 3 months"
+       },
+       {
+        "name": "gross_dii",
+        "type": "DOUBLE",
+        "comment": "Gross days in inventory"
+       },
+       {
+        "name": "net_dii",
+        "type": "DOUBLE",
+        "comment": "Net days in inventory"
+       },
+       {
+        "name": "backorder_value",
+        "type": "DECIMAL(18,2)",
+        "comment": "Backorder value USD"
+       },
+       {
+        "name": "erp_sales",
+        "type": "DECIMAL(18,2)",
+        "comment": "Sales of the month USD"
+       },
+       {
+        "name": "backorder_pct",
+        "type": "DOUBLE",
+        "comment": "Backorder % of sales"
+       },
+       {
+        "name": "actual_units",
+        "type": "INT",
+        "comment": "Actual units"
+       },
+       {
+        "name": "forecast_units",
+        "type": "INT",
+        "comment": "Lag-1 forecast units"
+       },
+       {
+        "name": "abs_error_units",
+        "type": "INT",
+        "comment": "Absolute error units"
+       },
+       {
+        "name": "forecast_accuracy",
+        "type": "DOUBLE",
+        "comment": "Forecast accuracy"
+       },
+       {
+        "name": "forecast_bias",
+        "type": "DOUBLE",
+        "comment": "Forecast bias"
+       },
+       {
+        "name": "nrp_accuracy",
+        "type": "DOUBLE",
+        "comment": "NRP accuracy"
+       },
+       {
+        "name": "published_period",
+        "type": "STRING",
+        "comment": "Finance period this gold output was published for (last successfully validated period)"
+       },
+       {
+        "name": "publish_run_id",
+        "type": "STRING",
+        "comment": "Publish job run id that produced this row (lineage to ops_publish_runs)"
+       },
+       {
+        "name": "published_at",
+        "type": "TIMESTAMP",
+        "comment": "When the publish job wrote this output (data freshness)"
+       }
+      ]
+     },
+     {
+      "table": "gold.gold_quarterly_performance",
+      "name": "gold_quarterly_performance",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.gold_quarterly_performance",
+      "layer": "gold",
+      "comment": "Gold: quarterly demand plan vs budget vs prior year by country x BU (phasing, variances, growth).",
+      "row_count": 24,
+      "domain": "planning",
+      "primary_key": [
+       "country_code",
+       "bu_code",
+       "quarter"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "region_code",
+        "type": "STRING",
+        "comment": "Canonical region code (AMER, EMEA)"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "fiscal_year",
+        "type": "INT",
+        "comment": "Fiscal year"
+       },
+       {
+        "name": "quarter",
+        "type": "STRING",
+        "comment": "Quarter"
+       },
+       {
+        "name": "py_actual",
+        "type": "DECIMAL(18,2)",
+        "comment": "Prior-year actual"
+       },
+       {
+        "name": "budget",
+        "type": "DECIMAL(18,2)",
+        "comment": "Budget"
+       },
+       {
+        "name": "demand_plan_base",
+        "type": "DECIMAL(18,2)",
+        "comment": "L0 demand plan excl. adjustments"
+       },
+       {
+        "name": "adjustments",
+        "type": "DECIMAL(18,2)",
+        "comment": "Adjustments"
+       },
+       {
+        "name": "demand_plan",
+        "type": "DECIMAL(18,2)",
+        "comment": "Adjusted L0 demand plan"
+       },
+       {
+        "name": "fin_actual",
+        "type": "DECIMAL(18,2)",
+        "comment": "Validated finance actual"
+       },
+       {
+        "name": "projection_outlook",
+        "type": "DECIMAL(18,2)",
+        "comment": "Finance actual + projection"
+       },
+       {
+        "name": "dp_vs_budget",
+        "type": "DECIMAL(18,2)",
+        "comment": "Demand plan - budget"
+       },
+       {
+        "name": "dp_vs_budget_pct",
+        "type": "DOUBLE",
+        "comment": "Demand plan vs budget %"
+       },
+       {
+        "name": "budget_vs_py",
+        "type": "DECIMAL(18,2)",
+        "comment": "Budget - prior year"
+       },
+       {
+        "name": "budget_vs_py_pct",
+        "type": "DOUBLE",
+        "comment": "Budget vs prior year %"
+       },
+       {
+        "name": "budget_phasing_pct",
+        "type": "DOUBLE",
+        "comment": "Quarter share of FY budget"
+       },
+       {
+        "name": "dp_growth_vs_py_pct",
+        "type": "DOUBLE",
+        "comment": "Demand plan growth vs prior year"
+       },
+       {
+        "name": "published_period",
+        "type": "STRING",
+        "comment": "Finance period this gold output was published for (last successfully validated period)"
+       },
+       {
+        "name": "publish_run_id",
+        "type": "STRING",
+        "comment": "Publish job run id that produced this row (lineage to ops_publish_runs)"
+       },
+       {
+        "name": "published_at",
+        "type": "TIMESTAMP",
+        "comment": "When the publish job wrote this output (data freshness)"
+       }
+      ]
+     },
+     {
+      "table": "gold.gold_annual_outlook",
+      "name": "gold_annual_outlook",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.gold_annual_outlook",
+      "layer": "gold",
+      "comment": "Gold: full-year business outlook (YTD actuals + ROY forecast + adjustments) vs budget, projection, LRFP and prior year by country x BU.",
+      "row_count": 6,
+      "domain": "planning",
+      "primary_key": [
+       "country_code",
+       "bu_code"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "region_code",
+        "type": "STRING",
+        "comment": "Canonical region code (AMER, EMEA)"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "fiscal_year",
+        "type": "INT",
+        "comment": "Fiscal year"
+       },
+       {
+        "name": "actual_cutoff",
+        "type": "STRING",
+        "comment": "Last actual month of L0"
+       },
+       {
+        "name": "ytd_actual",
+        "type": "DECIMAL(18,2)",
+        "comment": "YTD actual sales"
+       },
+       {
+        "name": "roy_forecast",
+        "type": "DECIMAL(18,2)",
+        "comment": "ROY forecast (L0)"
+       },
+       {
+        "name": "adjustments",
+        "type": "DECIMAL(18,2)",
+        "comment": "ROY adjustments"
+       },
+       {
+        "name": "fy_outlook_excl_adj",
+        "type": "DECIMAL(18,2)",
+        "comment": "Full-year outlook excl. adjustments"
+       },
+       {
+        "name": "fy_outlook",
+        "type": "DECIMAL(18,2)",
+        "comment": "Full-year outlook incl. adjustments"
+       },
+       {
+        "name": "fy_units",
+        "type": "INT",
+        "comment": "Full-year units"
+       },
+       {
+        "name": "asp",
+        "type": "DECIMAL(18,2)",
+        "comment": "Average selling price"
+       },
+       {
+        "name": "fin_actual_ytd",
+        "type": "DECIMAL(18,2)",
+        "comment": "Validated finance actual YTD"
+       },
+       {
+        "name": "fin_published_period",
+        "type": "STRING",
+        "comment": "Last published finance period"
+       },
+       {
+        "name": "budget_fy",
+        "type": "DECIMAL(18,2)",
+        "comment": "FY budget"
+       },
+       {
+        "name": "projection_fy",
+        "type": "DECIMAL(18,2)",
+        "comment": "FY projection (finance actual + projection)"
+       },
+       {
+        "name": "lrfp_fy",
+        "type": "DECIMAL(18,2)",
+        "comment": "LRFP target this year"
+       },
+       {
+        "name": "lrfp_next_fy",
+        "type": "DECIMAL(18,2)",
+        "comment": "LRFP target next year"
+       },
+       {
+        "name": "py_actual_fy",
+        "type": "DECIMAL(18,2)",
+        "comment": "Prior-year actual"
+       },
+       {
+        "name": "py_units",
+        "type": "INT",
+        "comment": "Prior-year units"
+       },
+       {
+        "name": "py_asp",
+        "type": "DECIMAL(18,2)",
+        "comment": "Prior-year ASP"
+       },
+       {
+        "name": "dp_vs_budget",
+        "type": "DECIMAL(18,2)",
+        "comment": "Outlook - budget"
+       },
+       {
+        "name": "dp_vs_budget_pct",
+        "type": "DOUBLE",
+        "comment": "Outlook vs budget %"
+       },
+       {
+        "name": "dp_vs_projection",
+        "type": "DECIMAL(18,2)",
+        "comment": "Outlook - projection"
+       },
+       {
+        "name": "dp_vs_projection_pct",
+        "type": "DOUBLE",
+        "comment": "Outlook vs projection %"
+       },
+       {
+        "name": "dp_vs_lrfp",
+        "type": "DECIMAL(18,2)",
+        "comment": "Outlook - LRFP"
+       },
+       {
+        "name": "yoy_growth_pct",
+        "type": "DOUBLE",
+        "comment": "Year-over-year growth"
+       },
+       {
+        "name": "published_period",
+        "type": "STRING",
+        "comment": "Finance period this gold output was published for (last successfully validated period)"
+       },
+       {
+        "name": "publish_run_id",
+        "type": "STRING",
+        "comment": "Publish job run id that produced this row (lineage to ops_publish_runs)"
+       },
+       {
+        "name": "published_at",
+        "type": "TIMESTAMP",
+        "comment": "When the publish job wrote this output (data freshness)"
+       }
+      ]
+     },
+     {
+      "table": "gold.gold_plan_evolution_monthly",
+      "name": "gold_plan_evolution_monthly",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.gold_plan_evolution_monthly",
+      "layer": "gold",
+      "comment": "Gold: demand plan evolution L0 / L1 / L2 by franchise x month with each submission's actualization cutoff (actual months = ERP actuals).",
+      "row_count": 72,
+      "domain": "planning",
+      "primary_key": [
+       "submission_id",
+       "franchise_code",
+       "month"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "submission_id",
+        "type": "STRING",
+        "comment": "Demand-plan submission id"
+       },
+       {
+        "name": "submission_label",
+        "type": "STRING",
+        "comment": "L0 latest, L1 previous, L2 two months earlier"
+       },
+       {
+        "name": "cycle_month",
+        "type": "STRING",
+        "comment": "Planning cycle"
+       },
+       {
+        "name": "cutoff_month",
+        "type": "STRING",
+        "comment": "Actualization cutoff"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "month",
+        "type": "STRING",
+        "comment": "Calendar month YYYY-MM (fiscal year = calendar year)"
+       },
+       {
+        "name": "is_actual",
+        "type": "BOOLEAN",
+        "comment": "Month is actual in this submission"
+       },
+       {
+        "name": "revenue",
+        "type": "DECIMAL(18,2)",
+        "comment": "Revenue excl. adjustments"
+       },
+       {
+        "name": "units",
+        "type": "INT",
+        "comment": "Units"
+       },
+       {
+        "name": "adjustments",
+        "type": "DECIMAL(18,2)",
+        "comment": "Adjustments"
+       },
+       {
+        "name": "revenue_with_adj",
+        "type": "DECIMAL(18,2)",
+        "comment": "Revenue incl. adjustments"
+       },
+       {
+        "name": "published_period",
+        "type": "STRING",
+        "comment": "Finance period this gold output was published for (last successfully validated period)"
+       },
+       {
+        "name": "publish_run_id",
+        "type": "STRING",
+        "comment": "Publish job run id that produced this row (lineage to ops_publish_runs)"
+       },
+       {
+        "name": "published_at",
+        "type": "TIMESTAMP",
+        "comment": "When the publish job wrote this output (data freshness)"
+       }
+      ]
+     },
+     {
+      "table": "gold.gold_plan_outlook_bu",
+      "name": "gold_plan_outlook_bu",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.gold_plan_outlook_bu",
+      "layer": "gold",
+      "comment": "Gold: full-year outlook by submission x BU x segment (BASE / NPI / ADJ) with equivalent-period forecasts for Base vs NPI comparison.",
+      "row_count": 21,
+      "domain": "planning",
+      "primary_key": [
+       "submission_id",
+       "bu_code",
+       "segment"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "submission_id",
+        "type": "STRING",
+        "comment": "Submission id"
+       },
+       {
+        "name": "submission_label",
+        "type": "STRING",
+        "comment": "L0 / L1 / L2"
+       },
+       {
+        "name": "cutoff_month",
+        "type": "STRING",
+        "comment": "Actualization cutoff"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "segment",
+        "type": "STRING",
+        "comment": "BASE, NPI or ADJ (adjustments)"
+       },
+       {
+        "name": "ytd_actual",
+        "type": "DECIMAL(18,2)",
+        "comment": "Actuals through the cutoff"
+       },
+       {
+        "name": "roy_forecast",
+        "type": "DECIMAL(18,2)",
+        "comment": "Forecast after the cutoff"
+       },
+       {
+        "name": "fy_outlook",
+        "type": "DECIMAL(18,2)",
+        "comment": "Full-year outlook"
+       },
+       {
+        "name": "units_fy",
+        "type": "INT",
+        "comment": "Full-year units"
+       },
+       {
+        "name": "fcst_oct_dec",
+        "type": "DECIMAL(18,2)",
+        "comment": "Forecast Oct-Dec (period common to L0/L1/L2)"
+       },
+       {
+        "name": "fcst_sep_dec",
+        "type": "DECIMAL(18,2)",
+        "comment": "Forecast Sep-Dec (period common to L1/L2; null for L0)"
+       },
+       {
+        "name": "published_period",
+        "type": "STRING",
+        "comment": "Finance period this gold output was published for (last successfully validated period)"
+       },
+       {
+        "name": "publish_run_id",
+        "type": "STRING",
+        "comment": "Publish job run id that produced this row (lineage to ops_publish_runs)"
+       },
+       {
+        "name": "published_at",
+        "type": "TIMESTAMP",
+        "comment": "When the publish job wrote this output (data freshness)"
+       }
+      ]
+     },
+     {
+      "table": "gold.gold_forecast_decomposition",
+      "name": "gold_forecast_decomposition",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.gold_forecast_decomposition",
+      "layer": "gold",
+      "comment": "Gold: forecast change decomposition (start, actualization, base revision, NPI revision, other adjustments, end) per comparison x BU; reconciles to the cent.",
+      "row_count": 54,
+      "domain": "planning",
+      "primary_key": [
+       "comparison_id",
+       "bu_code",
+       "component"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "comparison_id",
+        "type": "STRING",
+        "comment": "L1_L0, L2_L1 or L2_L0"
+       },
+       {
+        "name": "comparison_label",
+        "type": "STRING",
+        "comment": "Comparison label"
+       },
+       {
+        "name": "from_submission",
+        "type": "STRING",
+        "comment": "Starting submission"
+       },
+       {
+        "name": "to_submission",
+        "type": "STRING",
+        "comment": "Ending submission"
+       },
+       {
+        "name": "from_label",
+        "type": "STRING",
+        "comment": "Starting label"
+       },
+       {
+        "name": "to_label",
+        "type": "STRING",
+        "comment": "Ending label"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "component",
+        "type": "STRING",
+        "comment": "START, ACTUALIZATION, BASE_REVISION, NPI_REVISION, OTHER_ADJUSTMENTS, END"
+       },
+       {
+        "name": "component_label",
+        "type": "STRING",
+        "comment": "Component label"
+       },
+       {
+        "name": "value",
+        "type": "DECIMAL(18,2)",
+        "comment": "USD"
+       },
+       {
+        "name": "sort_order",
+        "type": "INT",
+        "comment": "Waterfall order"
+       },
+       {
+        "name": "published_period",
+        "type": "STRING",
+        "comment": "Finance period this gold output was published for (last successfully validated period)"
+       },
+       {
+        "name": "publish_run_id",
+        "type": "STRING",
+        "comment": "Publish job run id that produced this row (lineage to ops_publish_runs)"
+       },
+       {
+        "name": "published_at",
+        "type": "TIMESTAMP",
+        "comment": "When the publish job wrote this output (data freshness)"
+       }
+      ]
+     },
+     {
+      "table": "gold.gold_adjustment_analysis",
+      "name": "gold_adjustment_analysis",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.gold_adjustment_analysis",
+      "layer": "gold",
+      "comment": "Gold: demand plan with and without forecast adjustments by submission x country x BU x forecast quarter.",
+      "row_count": 30,
+      "domain": "planning",
+      "primary_key": [
+       "submission_id",
+       "country_code",
+       "bu_code",
+       "quarter"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "submission_id",
+        "type": "STRING",
+        "comment": "Submission id"
+       },
+       {
+        "name": "submission_label",
+        "type": "STRING",
+        "comment": "L0 / L1 / L2"
+       },
+       {
+        "name": "country_code",
+        "type": "STRING",
+        "comment": "Canonical country code (US, CA, DE, GB) via the COUNTRY mapping"
+       },
+       {
+        "name": "region_code",
+        "type": "STRING",
+        "comment": "Canonical region code (AMER, EMEA)"
+       },
+       {
+        "name": "bu_code",
+        "type": "STRING",
+        "comment": "Canonical business unit code (JR, TE, INST) via the BUSINESS_UNIT mapping"
+       },
+       {
+        "name": "franchise_code",
+        "type": "STRING",
+        "comment": "Canonical franchise code (ORTHO, MSNT)"
+       },
+       {
+        "name": "quarter",
+        "type": "STRING",
+        "comment": "Quarter"
+       },
+       {
+        "name": "months",
+        "type": "STRING",
+        "comment": "Forecast months in the quarter"
+       },
+       {
+        "name": "plan_without_adj",
+        "type": "DECIMAL(18,2)",
+        "comment": "Demand plan without adjustments"
+       },
+       {
+        "name": "adjustments",
+        "type": "DECIMAL(18,2)",
+        "comment": "Adjustments"
+       },
+       {
+        "name": "plan_with_adj",
+        "type": "DECIMAL(18,2)",
+        "comment": "Demand plan including adjustments"
+       },
+       {
+        "name": "adjustment_records",
+        "type": "INT",
+        "comment": "Adjustment records retained"
+       },
+       {
+        "name": "published_period",
+        "type": "STRING",
+        "comment": "Finance period this gold output was published for (last successfully validated period)"
+       },
+       {
+        "name": "publish_run_id",
+        "type": "STRING",
+        "comment": "Publish job run id that produced this row (lineage to ops_publish_runs)"
+       },
+       {
+        "name": "published_at",
+        "type": "TIMESTAMP",
+        "comment": "When the publish job wrote this output (data freshness)"
+       }
+      ]
+     },
+     {
+      "table": "gold.gold_dq_results",
+      "name": "gold_dq_results",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.gold_dq_results",
+      "layer": "gold",
+      "comment": "Gold: \u00a710 data-quality and reconciliation check results per publish run (last six runs retained).",
+      "row_count": 15,
+      "domain": "processing",
+      "primary_key": [
+       "publish_run_id",
+       "check_code"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "publish_run_id",
+        "type": "STRING",
+        "comment": "Publish run id"
+       },
+       {
+        "name": "publish_key",
+        "type": "STRING",
+        "comment": "Idempotency key (submission + version)"
+       },
+       {
+        "name": "check_code",
+        "type": "STRING",
+        "comment": "Check code"
+       },
+       {
+        "name": "check_name",
+        "type": "STRING",
+        "comment": "Check name"
+       },
+       {
+        "name": "category",
+        "type": "STRING",
+        "comment": "Data quality / Reconciliation"
+       },
+       {
+        "name": "status",
+        "type": "STRING",
+        "comment": "PASS, WARN or FAIL"
+       },
+       {
+        "name": "severity",
+        "type": "STRING",
+        "comment": "CRITICAL blocks publishing, WARNING informs"
+       },
+       {
+        "name": "expected",
+        "type": "STRING",
+        "comment": "Expected value"
+       },
+       {
+        "name": "actual",
+        "type": "STRING",
+        "comment": "Actual value"
+       },
+       {
+        "name": "difference",
+        "type": "STRING",
+        "comment": "Actual - expected"
+       },
+       {
+        "name": "detail",
+        "type": "STRING",
+        "comment": "Detail"
+       },
+       {
+        "name": "checked_at",
+        "type": "TIMESTAMP",
+        "comment": "When the check ran"
+       }
+      ]
+     },
+     {
+      "table": "gold.ops_publish_runs",
+      "name": "ops_publish_runs",
+      "full_name": "serverless_stable_bico5u_catalog.stryker_uc13_finance_demand.ops_publish_runs",
+      "layer": "gold",
+      "comment": "Ops: one row per publish job run (status, period, submission, checks, outputs written, retries) for monitoring, audit and the app's reconciler.",
+      "row_count": 1,
+      "domain": "processing",
+      "primary_key": [
+       "publish_run_id"
+      ],
+      "primary_key_source": "declared",
+      "columns": [
+       {
+        "name": "publish_run_id",
+        "type": "STRING",
+        "comment": "Publish run id (job run id or setup id)"
+       },
+       {
+        "name": "publish_key",
+        "type": "STRING",
+        "comment": "Idempotency key"
+       },
+       {
+        "name": "submission_id",
+        "type": "STRING",
+        "comment": "Finance submission id"
+       },
+       {
+        "name": "version",
+        "type": "INT",
+        "comment": "Submission version"
+       },
+       {
+        "name": "reporting_period",
+        "type": "STRING",
+        "comment": "Finance period"
+       },
+       {
+        "name": "mode",
+        "type": "STRING",
+        "comment": "publish or rollback"
+       },
+       {
+        "name": "status",
+        "type": "STRING",
+        "comment": "SUCCEEDED or FAILED"
+       },
+       {
+        "name": "message",
+        "type": "STRING",
+        "comment": "Outcome message"
+       },
+       {
+        "name": "checks_passed",
+        "type": "INT",
+        "comment": "Checks passed"
+       },
+       {
+        "name": "checks_warned",
+        "type": "INT",
+        "comment": "Checks with warnings"
+       },
+       {
+        "name": "checks_failed",
+        "type": "INT",
+        "comment": "Checks failed"
+       },
+       {
+        "name": "tables_written",
+        "type": "INT",
+        "comment": "Gold tables written"
+       },
+       {
+        "name": "rows_written",
+        "type": "INT",
+        "comment": "Gold rows written"
+       },
+       {
+        "name": "started_at",
+        "type": "TIMESTAMP",
+        "comment": "Start"
+       },
+       {
+        "name": "finished_at",
+        "type": "TIMESTAMP",
+        "comment": "End"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "lakebase": {
+   "schema": "stryker_uc13_finance_demand",
+   "tier": "Lakebase Autoscaling (projects/stryker-demo, branch production)",
+   "tables": [
+    {
+     "name": "app_user_role",
+     "primary_key": [
+      "user_email",
+      "role"
+     ],
+     "domain": "audit",
+     "comment": "Role assignments (FINANCE_SUBMITTER, MAPPING_OWNER, DEMAND_PLANNER, REPORTING_ADMIN) granted in-app.",
+     "row_count": 1,
+     "columns": [
+      {
+       "name": "user_email",
+       "type": "text",
+       "nullable": false,
+       "comment": "User identity (X-Forwarded-Email)"
+      },
+      {
+       "name": "role",
+       "type": "text",
+       "nullable": false,
+       "comment": "Role code"
+      },
+      {
+       "name": "granted_by",
+       "type": "text",
+       "nullable": true,
+       "comment": "Who granted it (or bootstrap)"
+      },
+      {
+       "name": "granted_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "When"
+      }
+     ]
+    },
+    {
+     "name": "role_audit",
+     "primary_key": [
+      "audit_id"
+     ],
+     "domain": "audit",
+     "comment": "Every role grant / revoke / bootstrap, append-only.",
+     "row_count": 1,
+     "columns": [
+      {
+       "name": "audit_id",
+       "type": "bigint",
+       "nullable": false,
+       "comment": "Id"
+      },
+      {
+       "name": "at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "When"
+      },
+      {
+       "name": "actor",
+       "type": "text",
+       "nullable": true,
+       "comment": "Who acted"
+      },
+      {
+       "name": "action",
+       "type": "text",
+       "nullable": true,
+       "comment": "GRANT, REVOKE or BOOTSTRAP"
+      },
+      {
+       "name": "user_email",
+       "type": "text",
+       "nullable": true,
+       "comment": "Affected user"
+      },
+      {
+       "name": "role",
+       "type": "text",
+       "nullable": true,
+       "comment": "Role"
+      },
+      {
+       "name": "reason",
+       "type": "text",
+       "nullable": true,
+       "comment": "Reason"
+      }
+     ]
+    },
+    {
+     "name": "submission",
+     "primary_key": [
+      "submission_id"
+     ],
+     "domain": "ops",
+     "comment": "Finance file submissions (\u00a75.1): period, category, scope, file, submitter, timestamp, version, status and per-stage status.",
+     "row_count": 4,
+     "columns": [
+      {
+       "name": "submission_id",
+       "type": "text",
+       "nullable": false,
+       "comment": "FIN-<period>-V<version>"
+      },
+      {
+       "name": "reporting_period",
+       "type": "text",
+       "nullable": true,
+       "comment": "Reporting month YYYY-MM"
+      },
+      {
+       "name": "category",
+       "type": "text",
+       "nullable": true,
+       "comment": "Financial data category"
+      },
+      {
+       "name": "scope",
+       "type": "text",
+       "nullable": true,
+       "comment": "Applicable business scope"
+      },
+      {
+       "name": "file_name",
+       "type": "text",
+       "nullable": true,
+       "comment": "Submitted file name"
+      },
+      {
+       "name": "submitted_by",
+       "type": "text",
+       "nullable": true,
+       "comment": "Submitter identity"
+      },
+      {
+       "name": "submitted_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "Submission date and time"
+      },
+      {
+       "name": "version",
+       "type": "integer",
+       "nullable": true,
+       "comment": "File version for the period"
+      },
+      {
+       "name": "status",
+       "type": "text",
+       "nullable": true,
+       "comment": "RECEIVED, VALIDATION_FAILED, VALIDATED, PUBLISHING, PUBLISHED, PUBLISH_FAILED, SUPERSEDED"
+      },
+      {
+       "name": "checksum",
+       "type": "text",
+       "nullable": true,
+       "comment": "SHA-256 of the original file (duplicate detection)"
+      },
+      {
+       "name": "file_size",
+       "type": "integer",
+       "nullable": true,
+       "comment": "Bytes"
+      },
+      {
+       "name": "original_path",
+       "type": "text",
+       "nullable": true,
+       "comment": "Original workbook in the UC volume (retained for audit)"
+      },
+      {
+       "name": "cleansed_path",
+       "type": "text",
+       "nullable": true,
+       "comment": "Values-only copy in the UC volume"
+      },
+      {
+       "name": "manifest_path",
+       "type": "text",
+       "nullable": true,
+       "comment": "Publish manifest in the UC volume"
+      },
+      {
+       "name": "supersedes",
+       "type": "text",
+       "nullable": true,
+       "comment": "Earlier version this one replaces"
+      },
+      {
+       "name": "superseded_by",
+       "type": "text",
+       "nullable": true,
+       "comment": "Later version that replaced this one"
+      },
+      {
+       "name": "cleansing_status",
+       "type": "text",
+       "nullable": true,
+       "comment": "Values-only cleansing stage status"
+      },
+      {
+       "name": "format_status",
+       "type": "text",
+       "nullable": true,
+       "comment": "File structure / format validation stage status"
+      },
+      {
+       "name": "mapping_status",
+       "type": "text",
+       "nullable": true,
+       "comment": "Mapping validation stage status"
+      },
+      {
+       "name": "dq_status",
+       "type": "text",
+       "nullable": true,
+       "comment": "Data quality / reconciliation stage status (publish job)"
+      },
+      {
+       "name": "publish_status",
+       "type": "text",
+       "nullable": true,
+       "comment": "Downstream processing status"
+      },
+      {
+       "name": "job_run_id",
+       "type": "text",
+       "nullable": true,
+       "comment": "Latest publish job run id"
+      },
+      {
+       "name": "blocking_issues",
+       "type": "integer",
+       "nullable": true,
+       "comment": "Open blocking issues"
+      },
+      {
+       "name": "total_issues",
+       "type": "integer",
+       "nullable": true,
+       "comment": "Issues found"
+      },
+      {
+       "name": "cleansing_report",
+       "type": "jsonb",
+       "nullable": true,
+       "comment": "Per-worksheet cleansing report (formulas converted, errors, blank rules, checksums)"
+      },
+      {
+       "name": "notes",
+       "type": "text",
+       "nullable": true,
+       "comment": "Submitter notes"
+      },
+      {
+       "name": "updated_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "Last change"
+      }
+     ]
+    },
+    {
+     "name": "submission_event",
+     "primary_key": [
+      "event_id"
+     ],
+     "domain": "ops",
+     "comment": "Processing record: every stage transition of every submission (traceability from upload to publication).",
+     "row_count": 25,
+     "columns": [
+      {
+       "name": "event_id",
+       "type": "bigint",
+       "nullable": false,
+       "comment": "Id"
+      },
+      {
+       "name": "submission_id",
+       "type": "text",
+       "nullable": true,
+       "comment": "Submission"
+      },
+      {
+       "name": "at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "When"
+      },
+      {
+       "name": "stage",
+       "type": "text",
+       "nullable": true,
+       "comment": "RECEIVED, CLEANSING, FORMAT, MAPPING, PUBLISH, DQ, NOTIFY"
+      },
+      {
+       "name": "status",
+       "type": "text",
+       "nullable": true,
+       "comment": "Stage outcome"
+      },
+      {
+       "name": "actor",
+       "type": "text",
+       "nullable": true,
+       "comment": "User or system"
+      },
+      {
+       "name": "detail",
+       "type": "text",
+       "nullable": true,
+       "comment": "Detail"
+      }
+     ]
+    },
+    {
+     "name": "validation_check",
+     "primary_key": [
+      "submission_id",
+      "check_code"
+     ],
+     "domain": "ops",
+     "comment": "Result of every \u00a75.3 validation (plus mapping and tie-out) for each submission's latest validation.",
+     "row_count": 56,
+     "columns": [
+      {
+       "name": "submission_id",
+       "type": "text",
+       "nullable": false,
+       "comment": "Submission"
+      },
+      {
+       "name": "check_code",
+       "type": "text",
+       "nullable": false,
+       "comment": "Check code"
+      },
+      {
+       "name": "check_name",
+       "type": "text",
+       "nullable": true,
+       "comment": "Validation"
+      },
+      {
+       "name": "requirement",
+       "type": "text",
+       "nullable": true,
+       "comment": "Business requirement"
+      },
+      {
+       "name": "status",
+       "type": "text",
+       "nullable": true,
+       "comment": "PASS, WARN, FAIL or SKIPPED"
+      },
+      {
+       "name": "detail",
+       "type": "text",
+       "nullable": true,
+       "comment": "Detail"
+      },
+      {
+       "name": "issue_count",
+       "type": "integer",
+       "nullable": true,
+       "comment": "Issues raised"
+      },
+      {
+       "name": "checked_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "When"
+      }
+     ]
+    },
+    {
+     "name": "validation_issue",
+     "primary_key": [
+      "issue_id"
+     ],
+     "domain": "ops",
+     "comment": "Exception report rows (\u00a75.5): worksheet, column / measure, expected vs received, severity, recommended action, status.",
+     "row_count": 12,
+     "columns": [
+      {
+       "name": "issue_id",
+       "type": "bigint",
+       "nullable": false,
+       "comment": "Id"
+      },
+      {
+       "name": "submission_id",
+       "type": "text",
+       "nullable": true,
+       "comment": "Submission"
+      },
+      {
+       "name": "check_code",
+       "type": "text",
+       "nullable": true,
+       "comment": "Check that raised it"
+      },
+      {
+       "name": "worksheet",
+       "type": "text",
+       "nullable": true,
+       "comment": "Affected worksheet"
+      },
+      {
+       "name": "column_name",
+       "type": "text",
+       "nullable": true,
+       "comment": "Affected column or measure"
+      },
+      {
+       "name": "cell_refs",
+       "type": "text",
+       "nullable": true,
+       "comment": "Affected cells"
+      },
+      {
+       "name": "issue_type",
+       "type": "text",
+       "nullable": true,
+       "comment": "Issue identified"
+      },
+      {
+       "name": "description",
+       "type": "text",
+       "nullable": true,
+       "comment": "Description"
+      },
+      {
+       "name": "expected",
+       "type": "text",
+       "nullable": true,
+       "comment": "Expected format or mapping"
+      },
+      {
+       "name": "received",
+       "type": "text",
+       "nullable": true,
+       "comment": "Actual value or structure received"
+      },
+      {
+       "name": "severity",
+       "type": "text",
+       "nullable": true,
+       "comment": "CRITICAL, HIGH, MEDIUM, LOW, INFO"
+      },
+      {
+       "name": "blocking",
+       "type": "boolean",
+       "nullable": true,
+       "comment": "Blocks publishing (CRITICAL / HIGH)"
+      },
+      {
+       "name": "recommended_action",
+       "type": "text",
+       "nullable": true,
+       "comment": "Recommended corrective action"
+      },
+      {
+       "name": "mapping_type",
+       "type": "text",
+       "nullable": true,
+       "comment": "Mapping type when mapping-related"
+      },
+      {
+       "name": "mapping_id",
+       "type": "bigint",
+       "nullable": true,
+       "comment": "Mapping proposal routed to the owner"
+      },
+      {
+       "name": "status",
+       "type": "text",
+       "nullable": true,
+       "comment": "OPEN, RESOLVED, WAIVED, SUPERSEDED"
+      },
+      {
+       "name": "resolved_by",
+       "type": "text",
+       "nullable": true,
+       "comment": "Who resolved / waived"
+      },
+      {
+       "name": "resolved_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "When"
+      },
+      {
+       "name": "resolution_note",
+       "type": "text",
+       "nullable": true,
+       "comment": "Reason / note"
+      },
+      {
+       "name": "created_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "Raised at"
+      }
+     ]
+    },
+    {
+     "name": "mapping_entry",
+     "primary_key": [
+      "mapping_id"
+     ],
+     "domain": "governance",
+     "comment": "Central business mapping repository (\u00a75.4): headers, measures, worksheets (A/B/P), region, country, market, franchise, BU, product, Base/NPI, with aliases and approval status.",
+     "row_count": 85,
+     "columns": [
+      {
+       "name": "mapping_id",
+       "type": "bigint",
+       "nullable": false,
+       "comment": "Id"
+      },
+      {
+       "name": "mapping_type",
+       "type": "text",
+       "nullable": true,
+       "comment": "Mapping type"
+      },
+      {
+       "name": "source_value",
+       "type": "text",
+       "nullable": true,
+       "comment": "Source value / alias as received"
+      },
+      {
+       "name": "source_key",
+       "type": "text",
+       "nullable": true,
+       "comment": "Normalised source value (case / whitespace insensitive)"
+      },
+      {
+       "name": "canonical_value",
+       "type": "text",
+       "nullable": true,
+       "comment": "Approved canonical value"
+      },
+      {
+       "name": "canonical_code",
+       "type": "text",
+       "nullable": true,
+       "comment": "Canonical code"
+      },
+      {
+       "name": "parent_code",
+       "type": "text",
+       "nullable": true,
+       "comment": "Parent in the hierarchy"
+      },
+      {
+       "name": "attributes",
+       "type": "jsonb",
+       "nullable": true,
+       "comment": "Extra attributes (measure, data type)"
+      },
+      {
+       "name": "is_canonical",
+       "type": "boolean",
+       "nullable": true,
+       "comment": "Row is the canonical value itself"
+      },
+      {
+       "name": "source_system",
+       "type": "text",
+       "nullable": true,
+       "comment": "Naming convention origin"
+      },
+      {
+       "name": "status",
+       "type": "text",
+       "nullable": true,
+       "comment": "APPROVED, PENDING, REJECTED, RETIRED"
+      },
+      {
+       "name": "owner_role",
+       "type": "text",
+       "nullable": true,
+       "comment": "Approving role"
+      },
+      {
+       "name": "proposed_by",
+       "type": "text",
+       "nullable": true,
+       "comment": "Proposer (user or validation engine)"
+      },
+      {
+       "name": "proposed_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "Proposed at"
+      },
+      {
+       "name": "decided_by",
+       "type": "text",
+       "nullable": true,
+       "comment": "Approver"
+      },
+      {
+       "name": "decided_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "Decided at"
+      },
+      {
+       "name": "decision_reason",
+       "type": "text",
+       "nullable": true,
+       "comment": "Reason"
+      },
+      {
+       "name": "origin_submission_id",
+       "type": "text",
+       "nullable": true,
+       "comment": "Submission that surfaced the value"
+      },
+      {
+       "name": "confidence",
+       "type": "numeric(6,2)",
+       "nullable": true,
+       "comment": "Suggestion confidence 0-1"
+      },
+      {
+       "name": "version",
+       "type": "integer",
+       "nullable": true,
+       "comment": "Optimistic-concurrency version"
+      },
+      {
+       "name": "updated_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "Last change"
+      }
+     ]
+    },
+    {
+     "name": "mapping_change",
+     "primary_key": [
+      "change_id"
+     ],
+     "domain": "governance",
+     "comment": "Change history of every mapping proposal, approval, override, rejection, edit and retirement (before / after).",
+     "row_count": 5,
+     "columns": [
+      {
+       "name": "change_id",
+       "type": "bigint",
+       "nullable": false,
+       "comment": "Id"
+      },
+      {
+       "name": "mapping_id",
+       "type": "bigint",
+       "nullable": true,
+       "comment": "Mapping entry"
+      },
+      {
+       "name": "at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "When"
+      },
+      {
+       "name": "actor",
+       "type": "text",
+       "nullable": true,
+       "comment": "Who"
+      },
+      {
+       "name": "action",
+       "type": "text",
+       "nullable": true,
+       "comment": "SEED, PROPOSE, APPROVE, OVERRIDE, REJECT, CREATE, RETIRE"
+      },
+      {
+       "name": "before",
+       "type": "jsonb",
+       "nullable": true,
+       "comment": "Entry before"
+      },
+      {
+       "name": "after",
+       "type": "jsonb",
+       "nullable": true,
+       "comment": "Entry after"
+      },
+      {
+       "name": "reason",
+       "type": "text",
+       "nullable": true,
+       "comment": "Reason"
+      }
+     ]
+    },
+    {
+     "name": "notification_outbox",
+     "primary_key": [
+      "message_id"
+     ],
+     "domain": "audit",
+     "comment": "Notification outbox: exception feedback, approval requests, completion / failure and SLA reminders; email / Teams adapters or SIMULATED.",
+     "row_count": 7,
+     "columns": [
+      {
+       "name": "message_id",
+       "type": "bigint",
+       "nullable": false,
+       "comment": "Id"
+      },
+      {
+       "name": "dedupe_key",
+       "type": "text",
+       "nullable": true,
+       "comment": "Idempotency key (no duplicate notifications)"
+      },
+      {
+       "name": "created_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "Queued at"
+      },
+      {
+       "name": "channel",
+       "type": "text",
+       "nullable": true,
+       "comment": "EMAIL or TEAMS"
+      },
+      {
+       "name": "audience",
+       "type": "text",
+       "nullable": true,
+       "comment": "Role or person addressed"
+      },
+      {
+       "name": "recipients",
+       "type": "text",
+       "nullable": true,
+       "comment": "Resolved recipients"
+      },
+      {
+       "name": "subject",
+       "type": "text",
+       "nullable": true,
+       "comment": "Subject"
+      },
+      {
+       "name": "body",
+       "type": "text",
+       "nullable": true,
+       "comment": "Plain-text body"
+      },
+      {
+       "name": "payload",
+       "type": "jsonb",
+       "nullable": true,
+       "comment": "Structured content (exception table, links)"
+      },
+      {
+       "name": "severity",
+       "type": "text",
+       "nullable": true,
+       "comment": "INFO, WARNING, ACTION, CRITICAL"
+      },
+      {
+       "name": "related_type",
+       "type": "text",
+       "nullable": true,
+       "comment": "submission, mapping, publish_run"
+      },
+      {
+       "name": "related_id",
+       "type": "text",
+       "nullable": true,
+       "comment": "Related id"
+      },
+      {
+       "name": "status",
+       "type": "text",
+       "nullable": true,
+       "comment": "PENDING, SENT, SIMULATED, FAILED"
+      },
+      {
+       "name": "attempts",
+       "type": "integer",
+       "nullable": true,
+       "comment": "Delivery attempts"
+      },
+      {
+       "name": "sent_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "Delivered / simulated at"
+      },
+      {
+       "name": "last_error",
+       "type": "text",
+       "nullable": true,
+       "comment": "Last delivery error"
+      },
+      {
+       "name": "rule",
+       "type": "text",
+       "nullable": true,
+       "comment": "Rule that produced it"
+      }
+     ]
+    },
+    {
+     "name": "audit_log",
+     "primary_key": [
+      "audit_id"
+     ],
+     "domain": "audit",
+     "comment": "Audit trail of every write made through the app (actor, effective role, action, entity, detail).",
+     "row_count": 1,
+     "columns": [
+      {
+       "name": "audit_id",
+       "type": "bigint",
+       "nullable": false,
+       "comment": "Id"
+      },
+      {
+       "name": "at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "When"
+      },
+      {
+       "name": "actor",
+       "type": "text",
+       "nullable": true,
+       "comment": "Identity"
+      },
+      {
+       "name": "effective_role",
+       "type": "text",
+       "nullable": true,
+       "comment": "Role in effect (view-as aware)"
+      },
+      {
+       "name": "action",
+       "type": "text",
+       "nullable": true,
+       "comment": "Action"
+      },
+      {
+       "name": "entity_type",
+       "type": "text",
+       "nullable": true,
+       "comment": "Entity type"
+      },
+      {
+       "name": "entity_id",
+       "type": "text",
+       "nullable": true,
+       "comment": "Entity id"
+      },
+      {
+       "name": "detail",
+       "type": "jsonb",
+       "nullable": true,
+       "comment": "Detail"
+      }
+     ]
+    },
+    {
+     "name": "dataset_registry",
+     "primary_key": [
+      "dataset_id"
+     ],
+     "domain": "audit",
+     "comment": "Source dataset registry (\u00a74): owner role, source system, frequency, grain, UC table, freshness SLA and owner certification.",
+     "row_count": 14,
+     "columns": [
+      {
+       "name": "dataset_id",
+       "type": "text",
+       "nullable": false,
+       "comment": "Dataset id"
+      },
+      {
+       "name": "name",
+       "type": "text",
+       "nullable": true,
+       "comment": "Dataset"
+      },
+      {
+       "name": "description",
+       "type": "text",
+       "nullable": true,
+       "comment": "Business description"
+      },
+      {
+       "name": "owner_role",
+       "type": "text",
+       "nullable": true,
+       "comment": "Owning role"
+      },
+      {
+       "name": "source_system",
+       "type": "text",
+       "nullable": true,
+       "comment": "Source system"
+      },
+      {
+       "name": "frequency",
+       "type": "text",
+       "nullable": true,
+       "comment": "Submission frequency"
+      },
+      {
+       "name": "grain",
+       "type": "text",
+       "nullable": true,
+       "comment": "Grain"
+      },
+      {
+       "name": "uc_table",
+       "type": "text",
+       "nullable": true,
+       "comment": "Bronze table"
+      },
+      {
+       "name": "freshness_sla_days",
+       "type": "integer",
+       "nullable": true,
+       "comment": "Allowed lag in months after period close"
+      },
+      {
+       "name": "certified_period",
+       "type": "text",
+       "nullable": true,
+       "comment": "Period certified by the owner"
+      },
+      {
+       "name": "certified_by",
+       "type": "text",
+       "nullable": true,
+       "comment": "Certifier"
+      },
+      {
+       "name": "certified_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "Certified at"
+      }
+     ]
+    },
+    {
+     "name": "publish_run",
+     "primary_key": [
+      "run_id"
+     ],
+     "domain": "ops",
+     "comment": "Publish job runs triggered by the app (status reconciled from the Jobs API and ops_publish_runs).",
+     "row_count": 2,
+     "columns": [
+      {
+       "name": "run_id",
+       "type": "text",
+       "nullable": false,
+       "comment": "Job run id"
+      },
+      {
+       "name": "submission_id",
+       "type": "text",
+       "nullable": true,
+       "comment": "Submission"
+      },
+      {
+       "name": "period",
+       "type": "text",
+       "nullable": true,
+       "comment": "Finance period"
+      },
+      {
+       "name": "mode",
+       "type": "text",
+       "nullable": true,
+       "comment": "publish or rollback"
+      },
+      {
+       "name": "status",
+       "type": "text",
+       "nullable": true,
+       "comment": "RUNNING, SUCCEEDED, FAILED"
+      },
+      {
+       "name": "triggered_by",
+       "type": "text",
+       "nullable": true,
+       "comment": "Who / what triggered it"
+      },
+      {
+       "name": "triggered_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "When"
+      },
+      {
+       "name": "finished_at",
+       "type": "timestamptz",
+       "nullable": true,
+       "comment": "Finished"
+      },
+      {
+       "name": "message",
+       "type": "text",
+       "nullable": true,
+       "comment": "Outcome"
+      },
+      {
+       "name": "checks_passed",
+       "type": "integer",
+       "nullable": true,
+       "comment": "DQ passed"
+      },
+      {
+       "name": "checks_failed",
+       "type": "integer",
+       "nullable": true,
+       "comment": "DQ failed"
+      },
+      {
+       "name": "checks_warned",
+       "type": "integer",
+       "nullable": true,
+       "comment": "DQ warnings"
+      },
+      {
+       "name": "retry_of",
+       "type": "text",
+       "nullable": true,
+       "comment": "Earlier run this retries"
+      },
+      {
+       "name": "run_page_url",
+       "type": "text",
+       "nullable": true,
+       "comment": "Job run page"
+      }
+     ]
+    }
+   ]
+  },
+  "domains": [
+   {
+    "id": "finance",
+    "name": "Finance submissions & actuals",
+    "summary": "Monthly finance packs as landed, and the validated finance actuals they publish.",
+    "tables": [
+     "bronze.bronze_finance_workbook_rows",
+     "silver.silver_fin_actuals_fy2025",
+     "silver.silver_fin_actuals_fy2026"
+    ]
+   },
+   {
+    "id": "finplan",
+    "name": "Financial plans",
+    "summary": "Approved budget with monthly phasing, the latest financial projection and the Long Range Financial Plan.",
+    "tables": [
+     "bronze.bronze_budget",
+     "bronze.bronze_lrfp",
+     "silver.silver_fin_budget",
+     "silver.silver_fin_projection",
+     "silver.silver_lrfp"
+    ]
+   },
+   {
+    "id": "sales",
+    "name": "Actual sales",
+    "summary": "ERP actual sales for the current and prior year at country x SKU x month.",
+    "tables": [
+     "bronze.bronze_sales_fy2025",
+     "bronze.bronze_sales_fy2026",
+     "silver.silver_sales_fy2025",
+     "silver.silver_sales_fy2026"
+    ]
+   },
+   {
+    "id": "demand",
+    "name": "Demand planning",
+    "summary": "L0 / L1 / L2 demand-plan submissions, business adjustments and planning performance.",
+    "tables": [
+     "bronze.bronze_demand_plan",
+     "bronze.bronze_forecast_adjustments",
+     "bronze.bronze_planning_performance",
+     "silver.silver_demand_plan",
+     "silver.silver_forecast_adjustments",
+     "silver.silver_planning_performance"
+    ]
+   },
+   {
+    "id": "inventory",
+    "name": "Inventory & E&O",
+    "summary": "Inventory by stock classification and excess & obsolete exposure and provisions.",
+    "tables": [
+     "bronze.bronze_inventory",
+     "bronze.bronze_eo_inventory",
+     "silver.silver_inventory_position"
+    ]
+   },
+   {
+    "id": "service",
+    "name": "Service & backorders",
+    "summary": "Open customer backorders and service exposure.",
+    "tables": [
+     "bronze.bronze_backorders",
+     "silver.silver_backorders"
+    ]
+   },
+   {
+    "id": "reference",
+    "name": "Reference hierarchy",
+    "summary": "Product master, NPI register, geography and calendar dimensions.",
+    "tables": [
+     "bronze.bronze_product_master",
+     "bronze.bronze_npi_register",
+     "silver.silver_dim_geography",
+     "silver.silver_dim_product",
+     "silver.silver_dim_calendar"
+    ]
+   },
+   {
+    "id": "mapping",
+    "name": "Mappings & definitions",
+    "summary": "Approved business mappings and governed KPI definitions applied by every run.",
+    "tables": [
+     "silver.silver_ref_business_mapping",
+     "silver.silver_ref_kpi_definition"
+    ]
+   },
+   {
+    "id": "performance",
+    "name": "Business performance",
+    "summary": "Integrated financial and operational KPIs.",
+    "tables": [
+     "gold.gold_business_performance_monthly",
+     "gold.gold_ops_performance_monthly"
+    ]
+   },
+   {
+    "id": "planning",
+    "name": "Demand vs financial planning",
+    "summary": "Outlook, quarterly analysis, plan evolution, decomposition, Base vs NPI and adjustments.",
+    "tables": [
+     "gold.gold_quarterly_performance",
+     "gold.gold_annual_outlook",
+     "gold.gold_plan_evolution_monthly",
+     "gold.gold_plan_outlook_bu",
+     "gold.gold_forecast_decomposition",
+     "gold.gold_adjustment_analysis"
+    ]
+   },
+   {
+    "id": "processing",
+    "name": "Processing & DQ",
+    "summary": "Publish runs and data-quality / reconciliation results.",
+    "tables": [
+     "gold.gold_dq_results",
+     "gold.ops_publish_runs"
+    ]
+   },
+   {
+    "id": "ops",
+    "name": "Submission workflow (Lakebase)",
+    "summary": "Submissions, stage events, validation checks and exceptions owned by the app.",
+    "tables": [
+     "stryker_uc13_finance_demand.submission",
+     "stryker_uc13_finance_demand.submission_event",
+     "stryker_uc13_finance_demand.validation_check",
+     "stryker_uc13_finance_demand.validation_issue",
+     "stryker_uc13_finance_demand.publish_run"
+    ]
+   },
+   {
+    "id": "governance",
+    "name": "Mapping governance (Lakebase)",
+    "summary": "The mapping repository system of record, approvals and change history.",
+    "tables": [
+     "stryker_uc13_finance_demand.mapping_entry",
+     "stryker_uc13_finance_demand.mapping_change"
+    ]
+   },
+   {
+    "id": "audit",
+    "name": "Notifications, roles & audit (Lakebase)",
+    "summary": "Outbox, dataset registry, roles, role audit and the audit log of every write.",
+    "tables": [
+     "stryker_uc13_finance_demand.app_user_role",
+     "stryker_uc13_finance_demand.role_audit",
+     "stryker_uc13_finance_demand.notification_outbox",
+     "stryker_uc13_finance_demand.audit_log",
+     "stryker_uc13_finance_demand.dataset_registry"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "id": "rel-1",
+    "from": "silver.silver_fin_actuals_fy2026.country_code",
+    "to": "silver.silver_dim_geography.country_code",
+    "label": "country",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-2",
+    "from": "silver.silver_fin_budget.country_code",
+    "to": "silver.silver_dim_geography.country_code",
+    "label": "country",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-3",
+    "from": "silver.silver_fin_projection.country_code",
+    "to": "silver.silver_dim_geography.country_code",
+    "label": "country",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-4",
+    "from": "silver.silver_sales_fy2026.sku",
+    "to": "silver.silver_dim_product.sku",
+    "label": "sku",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-5",
+    "from": "silver.silver_sales_fy2025.sku",
+    "to": "silver.silver_dim_product.sku",
+    "label": "sku",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-6",
+    "from": "silver.silver_demand_plan.sku",
+    "to": "silver.silver_dim_product.sku",
+    "label": "sku",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-7",
+    "from": "silver.silver_inventory_position.sku",
+    "to": "silver.silver_dim_product.sku",
+    "label": "sku",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-8",
+    "from": "silver.silver_backorders.sku",
+    "to": "silver.silver_dim_product.sku",
+    "label": "sku",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-9",
+    "from": "silver.silver_sales_fy2026.month",
+    "to": "silver.silver_dim_calendar.month",
+    "label": "month",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-10",
+    "from": "silver.silver_demand_plan.month",
+    "to": "silver.silver_dim_calendar.month",
+    "label": "month",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-11",
+    "from": "silver.silver_forecast_adjustments.submission_id",
+    "to": "silver.silver_demand_plan.submission_id",
+    "label": "submission",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-12",
+    "from": "silver.silver_lrfp.country_code",
+    "to": "silver.silver_dim_geography.country_code",
+    "label": "country",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-13",
+    "from": "gold.gold_business_performance_monthly.country_code",
+    "to": "silver.silver_dim_geography.country_code",
+    "label": "country",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-14",
+    "from": "gold.gold_business_performance_monthly.month",
+    "to": "silver.silver_dim_calendar.month",
+    "label": "month",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-15",
+    "from": "gold.gold_annual_outlook.country_code",
+    "to": "silver.silver_dim_geography.country_code",
+    "label": "country",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-16",
+    "from": "gold.gold_quarterly_performance.country_code",
+    "to": "silver.silver_dim_geography.country_code",
+    "label": "country",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-17",
+    "from": "gold.gold_plan_evolution_monthly.submission_id",
+    "to": "silver.silver_demand_plan.submission_id",
+    "label": "submission",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-18",
+    "from": "gold.gold_forecast_decomposition.to_submission",
+    "to": "silver.silver_demand_plan.submission_id",
+    "label": "to submission",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-19",
+    "from": "gold.gold_adjustment_analysis.submission_id",
+    "to": "silver.silver_demand_plan.submission_id",
+    "label": "submission",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-20",
+    "from": "gold.gold_dq_results.publish_run_id",
+    "to": "gold.ops_publish_runs.publish_run_id",
+    "label": "publish run",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-21",
+    "from": "gold.gold_business_performance_monthly.publish_run_id",
+    "to": "gold.ops_publish_runs.publish_run_id",
+    "label": "lineage",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-22",
+    "from": "bronze.bronze_finance_workbook_rows.submission_id",
+    "to": "gold.ops_publish_runs.submission_id",
+    "label": "landed by",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-23",
+    "from": "silver.silver_dim_product.sku",
+    "to": "bronze.bronze_product_master.material",
+    "label": "conformed from",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-24",
+    "from": "stryker_uc13_finance_demand.validation_issue.submission_id",
+    "to": "stryker_uc13_finance_demand.submission.submission_id",
+    "label": "submission",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-25",
+    "from": "stryker_uc13_finance_demand.validation_check.submission_id",
+    "to": "stryker_uc13_finance_demand.submission.submission_id",
+    "label": "submission",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-26",
+    "from": "stryker_uc13_finance_demand.submission_event.submission_id",
+    "to": "stryker_uc13_finance_demand.submission.submission_id",
+    "label": "submission",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-27",
+    "from": "stryker_uc13_finance_demand.publish_run.submission_id",
+    "to": "stryker_uc13_finance_demand.submission.submission_id",
+    "label": "submission",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-28",
+    "from": "stryker_uc13_finance_demand.validation_issue.mapping_id",
+    "to": "stryker_uc13_finance_demand.mapping_entry.mapping_id",
+    "label": "routed proposal",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-29",
+    "from": "stryker_uc13_finance_demand.mapping_change.mapping_id",
+    "to": "stryker_uc13_finance_demand.mapping_entry.mapping_id",
+    "label": "history",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-30",
+    "from": "stryker_uc13_finance_demand.role_audit.user_email",
+    "to": "stryker_uc13_finance_demand.app_user_role.user_email",
+    "label": "user",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-31",
+    "from": "stryker_uc13_finance_demand.publish_run.run_id",
+    "to": "gold.ops_publish_runs.publish_run_id",
+    "label": "reconciled from",
+    "kind": "logical"
+   },
+   {
+    "id": "rel-32",
+    "from": "stryker_uc13_finance_demand.submission.submission_id",
+    "to": "bronze.bronze_finance_workbook_rows.submission_id",
+    "label": "landed as",
+    "kind": "logical"
+   }
+  ],
+  "primary_keys": {
+   "bronze_finance_workbook_rows": [
+    "submission_id",
+    "worksheet",
+    "record_no"
+   ],
+   "bronze_sales_fy2025": [
+    "ship_to_country",
+    "material",
+    "posting_period"
+   ],
+   "bronze_sales_fy2026": [
+    "ship_to_country",
+    "material",
+    "posting_period"
+   ],
+   "bronze_demand_plan": [
+    "submission_id",
+    "planning_market",
+    "material",
+    "period_month"
+   ],
+   "bronze_forecast_adjustments": [
+    "adjustment_id"
+   ],
+   "bronze_budget": [
+    "entity_country",
+    "business_unit",
+    "period_month"
+   ],
+   "bronze_lrfp": [
+    "country",
+    "business_unit",
+    "fiscal_year"
+   ],
+   "bronze_inventory": [
+    "plant",
+    "material",
+    "snapshot_month"
+   ],
+   "bronze_eo_inventory": [
+    "material",
+    "snapshot_month"
+   ],
+   "bronze_backorders": [
+    "ship_to_country",
+    "material",
+    "snapshot_month"
+   ],
+   "bronze_planning_performance": [
+    "planning_bu",
+    "period_month"
+   ],
+   "bronze_product_master": [
+    "material"
+   ],
+   "bronze_npi_register": [
+    "material"
+   ],
+   "silver_dim_geography": [
+    "country_code"
+   ],
+   "silver_dim_product": [
+    "sku"
+   ],
+   "silver_dim_calendar": [
+    "month"
+   ],
+   "silver_ref_business_mapping": [
+    "mapping_type",
+    "source_value"
+   ],
+   "silver_ref_kpi_definition": [
+    "kpi_code"
+   ],
+   "silver_fin_actuals_fy2025": [
+    "country_code",
+    "bu_code",
+    "month"
+   ],
+   "silver_fin_actuals_fy2026": [
+    "country_code",
+    "bu_code",
+    "month"
+   ],
+   "silver_fin_budget": [
+    "country_code",
+    "bu_code",
+    "month"
+   ],
+   "silver_fin_projection": [
+    "country_code",
+    "bu_code",
+    "month"
+   ],
+   "silver_lrfp": [
+    "country_code",
+    "bu_code",
+    "fiscal_year"
+   ],
+   "silver_sales_fy2025": [
+    "country_code",
+    "sku",
+    "month"
+   ],
+   "silver_sales_fy2026": [
+    "country_code",
+    "sku",
+    "month"
+   ],
+   "silver_demand_plan": [
+    "submission_id",
+    "country_code",
+    "sku",
+    "month"
+   ],
+   "silver_forecast_adjustments": [
+    "adjustment_id"
+   ],
+   "silver_inventory_position": [
+    "sku",
+    "month"
+   ],
+   "silver_backorders": [
+    "country_code",
+    "sku",
+    "month"
+   ],
+   "silver_planning_performance": [
+    "bu_code",
+    "month"
+   ],
+   "gold_business_performance_monthly": [
+    "country_code",
+    "bu_code",
+    "month"
+   ],
+   "gold_ops_performance_monthly": [
+    "bu_code",
+    "month"
+   ],
+   "gold_quarterly_performance": [
+    "country_code",
+    "bu_code",
+    "quarter"
+   ],
+   "gold_annual_outlook": [
+    "country_code",
+    "bu_code"
+   ],
+   "gold_plan_evolution_monthly": [
+    "submission_id",
+    "franchise_code",
+    "month"
+   ],
+   "gold_plan_outlook_bu": [
+    "submission_id",
+    "bu_code",
+    "segment"
+   ],
+   "gold_forecast_decomposition": [
+    "comparison_id",
+    "bu_code",
+    "component"
+   ],
+   "gold_adjustment_analysis": [
+    "submission_id",
+    "country_code",
+    "bu_code",
+    "quarter"
+   ],
+   "gold_dq_results": [
+    "publish_run_id",
+    "check_code"
+   ],
+   "ops_publish_runs": [
+    "publish_run_id"
+   ]
+  },
+  "architecture": {
+   "title": "UC-13 data model: architecture to columns",
+   "boundary": "Databricks (fevm-serverless-stable)",
+   "nodes": [
+    {
+     "id": "finance",
+     "label": "Finance packs",
+     "vendor": "Excel workbooks",
+     "kind": "external",
+     "zone": "outside",
+     "col": 0,
+     "row": 0,
+     "summary": "Monthly Actuals / Budget / Projection workbooks uploaded by Finance (originals retained in the UC volume)",
+     "targets": [
+      "bronze.bronze_finance_workbook_rows"
+     ],
+     "facts": [
+      {
+       "label": "Lands in",
+       "value": "1 bronze table(s)"
+      }
+     ]
+    },
+    {
+     "id": "sap_ecc",
+     "label": "SAP ECC",
+     "vendor": "ERP",
+     "kind": "external",
+     "zone": "outside",
+     "col": 0,
+     "row": 1,
+     "summary": "Actual sales, inventory and backorders (extracts landed in bronze; ERP referenced, never copied back)",
+     "targets": [
+      "bronze.bronze_sales_fy2026",
+      "bronze.bronze_sales_fy2025",
+      "bronze.bronze_inventory",
+      "bronze.bronze_backorders"
+     ],
+     "facts": [
+      {
+       "label": "Lands in",
+       "value": "4 bronze table(s)"
+      }
+     ]
+    },
+    {
+     "id": "sap_ibp",
+     "label": "SAP IBP",
+     "vendor": "Demand planning",
+     "kind": "external",
+     "zone": "outside",
+     "col": 0,
+     "row": 2,
+     "summary": "L0/L1/L2 consensus plans, adjustments and planning performance",
+     "targets": [
+      "bronze.bronze_demand_plan",
+      "bronze.bronze_forecast_adjustments",
+      "bronze.bronze_planning_performance"
+     ],
+     "facts": [
+      {
+       "label": "Lands in",
+       "value": "3 bronze table(s)"
+      }
+     ]
+    },
+    {
+     "id": "anaplan",
+     "label": "Anaplan",
+     "vendor": "Financial planning",
+     "kind": "external",
+     "zone": "outside",
+     "col": 0,
+     "row": 3,
+     "summary": "Approved budget with monthly phasing and the LRFP",
+     "targets": [
+      "bronze.bronze_budget",
+      "bronze.bronze_lrfp"
+     ],
+     "facts": [
+      {
+       "label": "Lands in",
+       "value": "2 bronze table(s)"
+      }
+     ]
+    },
+    {
+     "id": "mdg",
+     "label": "SAP MDG + NPI tracker",
+     "vendor": "Master data",
+     "kind": "external",
+     "zone": "outside",
+     "col": 0,
+     "row": 4,
+     "summary": "Product hierarchy, NPI register",
+     "targets": [
+      "bronze.bronze_product_master",
+      "bronze.bronze_npi_register"
+     ],
+     "facts": [
+      {
+       "label": "Lands in",
+       "value": "2 bronze table(s)"
+      }
+     ]
+    },
+    {
+     "id": "controllership",
+     "label": "Controllership",
+     "vendor": "E&O reserve review",
+     "kind": "external",
+     "zone": "outside",
+     "col": 0,
+     "row": 5,
+     "summary": "Excess & obsolete exposure and provisions",
+     "targets": [
+      "bronze.bronze_eo_inventory"
+     ],
+     "facts": [
+      {
+       "label": "Lands in",
+       "value": "1 bronze table(s)"
+      }
+     ]
+    },
+    {
+     "id": "volume",
+     "label": "UC Volume",
+     "sub": "originals + values-only",
+     "kind": "store",
+     "zone": "inside",
+     "col": 1,
+     "row": 0,
+     "products": [
+      "unity-catalog"
+     ],
+     "summary": "Every submitted workbook is retained as received; the cleansed values-only copy and the publish manifest sit next to it.",
+     "facts": [
+      {
+       "label": "Volume",
+       "value": "stryker_uc13_finance_demand_files"
+      }
+     ]
+    },
+    {
+     "id": "uc_bronze",
+     "label": "Bronze",
+     "sub": "as landed",
+     "kind": "layer",
+     "zone": "inside",
+     "col": 1,
+     "row": 1,
+     "lane": "bronze",
+     "products": [
+      "unity-catalog",
+      "delta-lake"
+     ],
+     "summary": "Source extracts in source naming, plus validated finance pack rows.",
+     "tables": 13,
+     "rows": 635
+    },
+    {
+     "id": "uc_silver",
+     "label": "Silver",
+     "sub": "conformed",
+     "kind": "layer",
+     "zone": "inside",
+     "col": 2,
+     "row": 1,
+     "lane": "silver",
+     "products": [
+      "unity-catalog",
+      "delta-lake"
+     ],
+     "summary": "Conformed through the approved mapping repository; finance actuals MERGEd per published period.",
+     "tables": 17,
+     "rows": 872
+    },
+    {
+     "id": "uc_gold",
+     "label": "Gold",
+     "sub": "analytics + DQ",
+     "kind": "layer",
+     "zone": "inside",
+     "col": 3,
+     "row": 1,
+     "lane": "gold",
+     "products": [
+      "unity-catalog",
+      "delta-lake"
+     ],
+     "summary": "Rebuilt only when every critical DQ / reconciliation check passes.",
+     "tables": 10,
+     "rows": 325
+    },
+    {
+     "id": "job",
+     "label": "Publish job",
+     "sub": "serverless",
+     "kind": "service",
+     "zone": "inside",
+     "col": 2,
+     "row": 0,
+     "products": [
+      "databricks"
+     ],
+     "summary": "land -> conform / build / check -> record; idempotent, last good data retained on failure."
+    },
+    {
+     "id": "lakebase",
+     "label": "Lakebase",
+     "sub": "stryker_uc13_finance_demand",
+     "kind": "store",
+     "zone": "inside",
+     "col": 2,
+     "row": 2,
+     "lane": "lakebase",
+     "products": [
+      "lakebase"
+     ],
+     "summary": "Submissions, validation results, exceptions, mapping repository + approvals, outbox, roles, audit.",
+     "tables": 12,
+     "rows": 213
+    },
+    {
+     "id": "app",
+     "label": "UC-13 app",
+     "sub": "Databricks App",
+     "kind": "consumer",
+     "zone": "inside",
+     "col": 3,
+     "row": 2,
+     "products": [
+      "databricks-apps"
+     ],
+     "summary": "Finance submission, validation & exceptions, mapping approvals, analytics, DQ, monitoring and audit."
+    }
+   ],
+   "edges": [
+    {
+     "id": "arch-1",
+     "from": "finance",
+     "to": "volume",
+     "label": "upload (original retained)",
+     "kind": "flow"
+    },
+    {
+     "id": "arch-2",
+     "from": "volume",
+     "to": "uc_bronze",
+     "label": "validated pack landed",
+     "kind": "flow"
+    },
+    {
+     "id": "arch-3",
+     "from": "sap_ecc",
+     "to": "uc_bronze",
+     "label": "extract (referenced, never copied back)",
+     "kind": "flow"
+    },
+    {
+     "id": "arch-4",
+     "from": "sap_ibp",
+     "to": "uc_bronze",
+     "label": "extract",
+     "kind": "flow"
+    },
+    {
+     "id": "arch-5",
+     "from": "anaplan",
+     "to": "uc_bronze",
+     "label": "extract",
+     "kind": "flow"
+    },
+    {
+     "id": "arch-6",
+     "from": "mdg",
+     "to": "uc_bronze",
+     "label": "extract",
+     "kind": "flow"
+    },
+    {
+     "id": "arch-7",
+     "from": "controllership",
+     "to": "uc_bronze",
+     "label": "extract",
+     "kind": "flow"
+    },
+    {
+     "id": "arch-8",
+     "from": "uc_bronze",
+     "to": "uc_silver",
+     "label": "approved mappings",
+     "kind": "flow"
+    },
+    {
+     "id": "arch-9",
+     "from": "uc_silver",
+     "to": "uc_gold",
+     "label": "\u00a79 calculations + \u00a710 checks",
+     "kind": "flow"
+    },
+    {
+     "id": "arch-10",
+     "from": "job",
+     "to": "uc_gold",
+     "label": "publishes",
+     "kind": "flow"
+    },
+    {
+     "id": "arch-11",
+     "from": "lakebase",
+     "to": "job",
+     "label": "manifest + mapping snapshot",
+     "kind": "flow"
+    },
+    {
+     "id": "arch-12",
+     "from": "uc_gold",
+     "to": "app",
+     "label": "governed reads",
+     "kind": "flow"
+    },
+    {
+     "id": "arch-13",
+     "from": "app",
+     "to": "lakebase",
+     "label": "workflow state",
+     "kind": "flow"
+    }
+   ]
+  },
+  "relationship_problems": []
+ },
+ "note": null
+}

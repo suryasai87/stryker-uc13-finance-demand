@@ -1,0 +1,124 @@
+{
+ "source": "warehouse",
+ "data": {
+  "filters": {},
+  "outlook": [
+   {
+    "label": "L0",
+    "cutoff_month": "2026-09",
+    "base": 1517904320.06,
+    "npi": 105556532.85,
+    "adj": 10641204.66,
+    "npi_share": 0.064596
+   },
+   {
+    "label": "L1",
+    "cutoff_month": "2026-08",
+    "base": 1528148475.65,
+    "npi": 105246463.92,
+    "adj": 14188272.88,
+    "npi_share": 0.063879
+   },
+   {
+    "label": "L2",
+    "cutoff_month": "2026-07",
+    "base": 1528432290.78,
+    "npi": 104058058.48,
+    "adj": 14000000.0,
+    "npi_share": 0.0632
+   }
+  ],
+  "comparisons": [
+   {
+    "comparison": "L1 -> L0",
+    "window": "Oct-Dec",
+    "base": {
+     "from": 407539390.09,
+     "to": 398555987.48,
+     "revision": -8983402.61,
+     "revision_pct": -0.022043
+    },
+    "npi": {
+     "from": 32256750.04,
+     "to": 32471327.95,
+     "revision": 214577.91,
+     "revision_pct": 0.006652
+    },
+    "decomposition": {
+     "base_revision": -8983402.61,
+     "npi_revision": 214577.91
+    },
+    "driver": "Base business"
+   },
+   {
+    "comparison": "L2 -> L1",
+    "window": "Sep-Dec",
+    "base": {
+     "from": 535125225.07,
+     "to": 534728044.41,
+     "revision": -397180.66,
+     "revision_pct": -0.000742
+    },
+    "npi": {
+     "from": 40934724.43,
+     "to": 41781449.0,
+     "revision": 846724.57,
+     "revision_pct": 0.020685
+    },
+    "decomposition": {
+     "base_revision": -397180.66,
+     "npi_revision": 846724.57
+    },
+    "driver": "New product introductions"
+   },
+   {
+    "comparison": "L2 -> L0",
+    "window": "Oct-Dec",
+    "base": {
+     "from": 407854508.24,
+     "to": 398555987.48,
+     "revision": -9298520.76,
+     "revision_pct": -0.022799
+    },
+    "npi": {
+     "from": 31590848.19,
+     "to": 32471327.95,
+     "revision": 880479.76,
+     "revision_pct": 0.027871
+    },
+    "decomposition": {
+     "base_revision": -9298520.76,
+     "npi_revision": 880479.76
+    },
+    "driver": "Base business"
+   }
+  ],
+  "by_bu_l0": [
+   {
+    "bu_code": "JR",
+    "label": "Joint Replacement",
+    "base": 794673857.97,
+    "npi": 45314247.47,
+    "adj": 3750000.0
+   },
+   {
+    "bu_code": "TE",
+    "label": "Trauma & Extremities",
+    "base": 304388086.0,
+    "npi": 60242285.38,
+    "adj": 0.0
+   },
+   {
+    "bu_code": "INST",
+    "label": "Instruments",
+    "base": 418842376.09,
+    "npi": 0.0,
+    "adj": 6891204.66
+   }
+  ],
+  "published_period": "2026-08",
+  "publish_run_id": "synthetic",
+  "published_at": "2026-12-01T00:00:00"
+ },
+ "note": null
+}

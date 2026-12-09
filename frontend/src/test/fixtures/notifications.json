@@ -1,0 +1,291 @@
+{
+ "source": "lakebase",
+ "data": {
+  "messages": [
+   {
+    "message_id": 7,
+    "dedupe_key": "approval:85",
+    "created_at": "2026-12-09T09:13:12.510224+00:00",
+    "channel": "TEAMS",
+    "audience": "role:MAPPING_OWNER",
+    "recipients": "MAPPING_OWNER (no members assigned)",
+    "subject": "Mapping approval requested: FRANCHISE 'Ortho & Spine' -> 'Orthopaedics' (68% match)",
+    "body": "The 2026-09 finance pack FY26_P09_Finance_Pack_v1.xlsx introduced 'Ortho & Spine' on 'Finance Summary'. Approve it as an alias, override the target, or reject it with a reason: http://testserver/mappings",
+    "payload": {
+     "mapping_id": 85,
+     "mapping_type": "FRANCHISE",
+     "source_value": "Ortho & Spine",
+     "suggested": "Orthopaedics",
+     "confidence": 0.68
+    },
+    "severity": "ACTION",
+    "related_type": "mapping",
+    "related_id": "85",
+    "status": "SIMULATED",
+    "attempts": 1,
+    "sent_at": "2026-12-09T09:13:12.510247+00:00",
+    "last_error": null,
+    "rule": "approval_request"
+   },
+   {
+    "message_id": 6,
+    "dedupe_key": "approval:84",
+    "created_at": "2026-12-09T09:13:12.510169+00:00",
+    "channel": "TEAMS",
+    "audience": "role:MAPPING_OWNER",
+    "recipients": "MAPPING_OWNER (no members assigned)",
+    "subject": "Mapping approval requested: HEADER 'Net Revenue USD' -> 'Net Sales USD' (53% match)",
+    "body": "The 2026-09 finance pack FY26_P09_Finance_Pack_v1.xlsx introduced 'Net Revenue USD' on 'Actuals'. Approve it as an alias, override the target, or reject it with a reason: http://testserver/mappings",
+    "payload": {
+     "mapping_id": 84,
+     "mapping_type": "HEADER",
+     "source_value": "Net Revenue USD",
+     "suggested": "Net Sales USD",
+     "confidence": 0.53
+    },
+    "severity": "ACTION",
+    "related_type": "mapping",
+    "related_id": "84",
+    "status": "SIMULATED",
+    "attempts": 1,
+    "sent_at": "2026-12-09T09:13:12.510195+00:00",
+    "last_error": null,
+    "rule": "approval_request"
+   },
+   {
+    "message_id": 5,
+    "dedupe_key": "feedback-teams:FIN-2026-09-V1:20261209091312",
+    "created_at": "2026-12-09T09:13:12.510108+00:00",
+    "channel": "TEAMS",
+    "audience": "role:FINANCE_SUBMITTER",
+    "recipients": "FINANCE_SUBMITTER (no members assigned)",
+    "subject": "[Action required] 2026-09 finance pack FY26_P09_Finance_Pack_v1.xlsx: 4 blocking issue(s)",
+    "body": "4 blocking issue(s) in FY26_P09_Finance_Pack_v1.xlsx. Exception report: http://testserver/exceptions?submission=FIN-2026-09-V1",
+    "payload": {
+     "submission_id": "FIN-2026-09-V1",
+     "blocking_issues": 4
+    },
+    "severity": "ACTION",
+    "related_type": "submission",
+    "related_id": "FIN-2026-09-V1",
+    "status": "SIMULATED",
+    "attempts": 1,
+    "sent_at": "2026-12-09T09:13:12.510136+00:00",
+    "last_error": null,
+    "rule": "exception_feedback"
+   },
+   {
+    "message_id": 4,
+    "dedupe_key": "feedback:FIN-2026-09-V1:fail:20261209091312",
+    "created_at": "2026-12-09T09:13:12.510020+00:00",
+    "channel": "EMAIL",
+    "audience": "deployer@example.com",
+    "recipients": "deployer@example.com",
+    "subject": "[Action required] 2026-09 finance pack FY26_P09_Finance_Pack_v1.xlsx: 4 blocking issue(s)",
+    "body": "File: FY26_P09_Finance_Pack_v1.xlsx\nReporting period: 2026-09\nSubmission: FIN-2026-09-V1 (version 1)\n\nThe workbook was cleansed but cannot be published until the issues below are corrected. Correct the file and resubmit it as a new version; genuine terminology changes are routed to the mapping owner.\n\nWorksheet | Issue identified | Expected | Received | Severity | Recommended action\nActuals | Unrecognized column header | Net Sales USD | Net Revenue USD | CRITICAL | If 'Net Revenue USD' is the same measure as 'Net Sales USD', the mapping owner approves the new alias (queued); otherwise rename the column to 'Net Sales USD' and resubmit.\nBudget | Invalid financial value | Numeric value | #REF! | CRITICAL | Fix the broken formula / reference in G5 so the cell evaluates to a number, save the workbook in Excel and resubmit.\nProjection | Missing mandatory column | Reporting Month | Column not found | CRITICAL | Add the 'Reporting Month' column to the 'Projection' worksheet (template FIN-PACK v3) and resubmit.\nFinance Summary | Unmapped value | Approved franchise name (Orthopaedics | MedSurg & Neurotechnology) | Ortho & Spine | HIGH | Use the approved franchise name (Approved franchise name (Orthopaedics | MedSurg & Neurotechnology)); if 'Ortho & Spine' is a genuine new franchise, the mapping owner reviews the queued proposal before resubmission.\nBudget | Formula error (propagated) | Numeric value | #REF! | MEDIUM | Resolves once the source error is fixed; check H5 after recalculation.\nFinance Summary | Formula error (propagated) | Numeric value | #REF! | MEDIUM | Resolves once the source error is fixed; check C2, C4 after recalculation.\nFinance Summary | Formula error (propagated) | Numeric value | #REF! | MEDIUM | Resolves once the source error is fixed; check D2, D4 after recalculation.\nFinance Summary | Formula error (propagated) | Numeric value | #REF! | MEDIUM | Resolves once the source error is fixed; check E2, E4 after recalculation.\nSheet1 | Empty worksheet | Usable financial data | Empty worksheet | LOW | Populate the worksheet or remove it; an empty mandatory worksheet blocks publishing.\nSheet1 | Unexpected worksheet | Actuals, Budget, Projection, Finance Summary, Cover | Sheet1 | LOW | Remove the worksheet or ask the mapping owner to register it; it is ignored for publishing.\n\nFull exception report: http://testserver/exceptions?submission=FIN-2026-09-V1",
+    "payload": {
+     "submission_id": "FIN-2026-09-V1",
+     "file_name": "FY26_P09_Finance_Pack_v1.xlsx",
+     "reporting_period": "2026-09",
+     "version": 1,
+     "blocking_issues": 4,
+     "issues": [
+      {
+       "worksheet": "Actuals",
+       "column_name": "Net Revenue USD",
+       "issue_type": "Unrecognized column header",
+       "description": "Header 'Net Revenue USD' is not in the approved mapping; mandatory column 'Net Sales USD' is therefore missing. A mapping proposal 'Net Revenue USD' -> 'Net Sales USD' was routed to the mapping owner.",
+       "expected": "Net Sales USD",
+       "received": "Net Revenue USD",
+       "severity": "CRITICAL",
+       "recommended_action": "If 'Net Revenue USD' is the same measure as 'Net Sales USD', the mapping owner approves the new alias (queued); otherwise rename the column to 'Net Sales USD' and resubmit."
+      },
+      {
+       "worksheet": "Budget",
+       "column_name": "Net Sales USD",
+       "issue_type": "Invalid financial value",
+       "description": "1 'Net Sales USD' value(s) evaluate to #REF!.",
+       "expected": "Numeric value",
+       "received": "#REF!",
+       "severity": "CRITICAL",
+       "recommended_action": "Fix the broken formula / reference in G5 so the cell evaluates to a number, save the workbook in Excel and resubmit."
+      },
+      {
+       "worksheet": "Projection",
+       "column_name": "Reporting Month",
+       "issue_type": "Missing mandatory column",
+       "description": "Mandatory column 'Reporting Month' was not found on 'Projection'.",
+       "expected": "Reporting Month",
+       "received": "Column not found",
+       "severity": "CRITICAL",
+       "recommended_action": "Add the 'Reporting Month' column to the 'Projection' worksheet (template FIN-PACK v3) and resubmit."
+      },
+      {
+       "worksheet": "Finance Summary",
+       "column_name": "Franchise",
+       "issue_type": "Unmapped value",
+       "description": "Unmapped franchise: 'Ortho & Spine' is not an approved franchise name or alias. Closest approved franchise: 'Orthopaedics'. Proposal routed to the mapping owner.",
+       "expected": "Approved franchise name (Orthopaedics | MedSurg & Neurotechnology)",
+       "received": "Ortho & Spine",
+       "severity": "HIGH",
+       "recommended_action": "Use the approved franchise name (Approved franchise name (Orthopaedics | MedSurg & Neurotechnology)); if 'Ortho & Spine' is a genuine new franchise, the mapping owner reviews the queued proposal before resubmission."
+      },
+      {
+       "worksheet": "Budget",
+       "column_name": "Phasing %",
+       "issue_type": "Formula error (propagated)",
+       "description": "1 'Phasing %' cell(s) evaluate to #REF!, propagated from an upstream error.",
+       "expected": "Numeric value",
+       "received": "#REF!",
+       "severity": "MEDIUM",
+       "recommended_action": "Resolves once the source error is fixed; check H5 after recalculation."
+      },
+      {
+       "worksheet": "Finance Summary",
+       "column_name": "Budget Net Sales USD",
+       "issue_type": "Formula error (propagated)",
+       "description": "2 'Budget Net Sales USD' cell(s) evaluate to #REF!, propagated from an upstream error.",
+       "expected": "Numeric value",
+       "received": "#REF!",
+       "severity": "MEDIUM",
+       "recommended_action": "Resolves once the source error is fixed; check C2, C4 after recalculation."
+      },
+      {
+       "worksheet": "Finance Summary",
+       "column_name": "Variance vs Budget USD",
+       "issue_type": "Formula error (propagated)",
+       "description": "2 'Variance vs Budget USD' cell(s) evaluate to #REF!, propagated from an upstream error.",
+       "expected": "Numeric value",
+       "received": "#REF!",
+       "severity": "MEDIUM",
+       "recommended_action": "Resolves once the source error is fixed; check D2, D4 after recalculation."
+      },
+      {
+       "worksheet": "Finance Summary",
+       "column_name": "Variance vs Budget %",
+       "issue_type": "Formula error (propagated)",
+       "description": "2 'Variance vs Budget %' cell(s) evaluate to #REF!, propagated from an upstream error.",
+       "expected": "Numeric value",
+       "received": "#REF!",
+       "severity": "MEDIUM",
+       "recommended_action": "Resolves once the source error is fixed; check E2, E4 after recalculation."
+      },
+      {
+       "worksheet": "Sheet1",
+       "column_name": null,
+       "issue_type": "Empty worksheet",
+       "description": "Worksheet 'Sheet1' contains no data.",
+       "expected": "Usable financial data",
+       "received": "Empty worksheet",
+       "severity": "LOW",
+       "recommended_action": "Populate the worksheet or remove it; an empty mandatory worksheet blocks publishing."
+      },
+      {
+       "worksheet": "Sheet1",
+       "column_name": null,
+       "issue_type": "Unexpected worksheet",
+       "description": "Worksheet 'Sheet1' is not part of template FIN-PACK v3 and will be ignored.",
+       "expected": "Actuals, Budget, Projection, Finance Summary, Cover",
+       "received": "Sheet1",
+       "severity": "LOW",
+       "recommended_action": "Remove the worksheet or ask the mapping owner to register it; it is ignored for publishing."
+      }
+     ],
+     "link": "http://testserver/exceptions?submission=FIN-2026-09-V1"
+    },
+    "severity": "ACTION",
+    "related_type": "submission",
+    "related_id": "FIN-2026-09-V1",
+    "status": "SIMULATED",
+    "attempts": 1,
+    "sent_at": "2026-12-09T09:13:12.510094+00:00",
+    "last_error": null,
+    "rule": "exception_feedback"
+   },
+   {
+    "message_id": 3,
+    "dedupe_key": "seed:published:FIN-2026-08-V2",
+    "created_at": "2026-12-04T09:13:12.383452+00:00",
+    "channel": "EMAIL",
+    "audience": "role:FINANCE_SUBMITTER,DEMAND_PLANNER,REPORTING_ADMIN",
+    "recipients": "role:FINANCE_SUBMITTER,DEMAND_PLANNER,REPORTING_ADMIN (seed personas)",
+    "subject": "[Published] FY26 P08 finance data is available for reporting",
+    "body": "[Published] FY26 P08 finance data is available for reporting\n\n(Historical notification from before go-live of the in-app outbox.)",
+    "payload": {
+     "related": "FIN-2026-08-V2"
+    },
+    "severity": "INFO",
+    "related_type": "submission",
+    "related_id": "FIN-2026-08-V2",
+    "status": "SIMULATED",
+    "attempts": 1,
+    "sent_at": "2026-12-04T09:13:12.383452+00:00",
+    "last_error": null,
+    "rule": "publish_completed"
+   },
+   {
+    "message_id": 2,
+    "dedupe_key": "seed:approval:cts-alias",
+    "created_at": "2026-12-03T09:13:12.383452+00:00",
+    "channel": "TEAMS",
+    "audience": "role:MAPPING_OWNER",
+    "recipients": "role:MAPPING_OWNER (seed personas)",
+    "subject": "Mapping approval requested: HEADER 'Cost-to-Serve USD' -> 'CTS USD'",
+    "body": "Mapping approval requested: HEADER 'Cost-to-Serve USD' -> 'CTS USD'\n\n(Historical notification from before go-live of the in-app outbox.)",
+    "payload": {
+     "related": "Cost-to-Serve USD"
+    },
+    "severity": "ACTION",
+    "related_type": "mapping",
+    "related_id": "Cost-to-Serve USD",
+    "status": "SIMULATED",
+    "attempts": 1,
+    "sent_at": "2026-12-03T09:13:12.383452+00:00",
+    "last_error": null,
+    "rule": "approval_request"
+   },
+   {
+    "message_id": 1,
+    "dedupe_key": "seed:feedback:FIN-2026-08-V1",
+    "created_at": "2026-12-03T09:13:12.383452+00:00",
+    "channel": "EMAIL",
+    "audience": "Finance submitter",
+    "recipients": "Finance submitter (seed personas)",
+    "subject": "[Action required] FY26 P08 finance pack v1: 1 blocking issue",
+    "body": "[Action required] FY26 P08 finance pack v1: 1 blocking issue\n\n(Historical notification from before go-live of the in-app outbox.)",
+    "payload": {
+     "related": "FIN-2026-08-V1"
+    },
+    "severity": "ACTION",
+    "related_type": "submission",
+    "related_id": "FIN-2026-08-V1",
+    "status": "SIMULATED",
+    "attempts": 1,
+    "sent_at": "2026-12-03T09:13:12.383452+00:00",
+    "last_error": null,
+    "rule": "exception_feedback"
+   }
+  ],
+  "adapters": {
+   "email": "SIMULATED (no SMTP_HOST)",
+   "teams": "SIMULATED (no TEAMS_WEBHOOK_URL)"
+  },
+  "rules": {
+   "R1_MAPPING_SLA": {
+    "reminder_h": 24,
+    "escalate_h": 72,
+    "label": "Mapping approval SLA"
+   },
+   "R2_EXCEPTION_SLA": {
+    "reminder_h": 48,
+    "escalate_h": 96,
+    "label": "Open blocking exceptions"
+   },
+   "R3_PUBLISH_STALLED": {
+    "alert_min": 30,
+    "label": "Publish run stalled"
+   }
+  }
+ },
+ "note": null
+}

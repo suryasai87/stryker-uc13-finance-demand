@@ -1,0 +1,49 @@
+{
+ "source": "lakebase",
+ "data": {
+  "email": "deployer@example.com",
+  "roles": [
+   "REPORTING_ADMIN"
+  ],
+  "bootstrap_admin": true,
+  "is_admin": true,
+  "view_as": null,
+  "effective_roles": [
+   "REPORTING_ADMIN"
+  ],
+  "effective_role": "REPORTING_ADMIN",
+  "effective_role_label": "Reporting / Admin",
+  "permissions": {
+   "submit": true,
+   "revalidate": true,
+   "waive_issue": true,
+   "decide_mapping": true,
+   "create_mapping": true,
+   "certify_dataset": true,
+   "publish": true,
+   "manage_roles": true,
+   "reset_demo": true,
+   "run_rules": true,
+   "resend_notification": true
+  },
+  "roles_catalog": {
+   "FINANCE_SUBMITTER": "Finance submitter",
+   "MAPPING_OWNER": "Mapping owner",
+   "DEMAND_PLANNER": "Demand planner",
+   "REPORTING_ADMIN": "Reporting / Admin"
+  },
+  "permission_labels": {
+   "submit": "Upload / resubmit finance workbooks",
+   "revalidate": "Re-run validation",
+   "waive_issue": "Waive non-blocking issues",
+   "decide_mapping": "Approve / override / reject mappings",
+   "create_mapping": "Add or retire mappings",
+   "certify_dataset": "Certify owned datasets for the period",
+   "publish": "Trigger / retry publishing",
+   "manage_roles": "Assign roles",
+   "reset_demo": "Reset the demo",
+   "run_rules": "Evaluate reminder rules",
+   "resend_notification": "Resend notifications"
+  }
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "source": "warehouse",
+ "data": {
+  "comparison": "L1_L0",
+  "comparison_label": "L1 -> L0",
+  "from_submission": "DP-2026-09",
+  "to_submission": "DP-2026-10",
+  "filters": {},
+  "steps": [
+   {
+    "component": "START",
+    "label": "Starting demand plan",
+    "value": 1647583212.45,
+    "base": 0.0,
+    "end": 1647583212.45,
+    "kind": "total"
+   },
+   {
+    "component": "ACTUALIZATION",
+    "label": "Actualization impact",
+    "value": -4712330.18,
+    "base": 1642870882.27,
+    "end": 1647583212.45,
+    "kind": "decrease"
+   },
+   {
+    "component": "BASE_REVISION",
+    "label": "Base business revision",
+    "value": -8983402.61,
+    "base": 1633887479.66,
+    "end": 1642870882.27,
+    "kind": "decrease"
+   },
+   {
+    "component": "NPI_REVISION",
+    "label": "NPI revision",
+    "value": 214577.91,
+    "base": 1633887479.66,
+    "end": 1634102057.57,
+    "kind": "increase"
+   },
+   {
+    "component": "OTHER_ADJUSTMENTS",
+    "label": "Other planning adjustments",
+    "value": 0.0,
+    "base": 1634102057.57,
+    "end": 1634102057.57,
+    "kind": "zero"
+   },
+   {
+    "component": "END",
+    "label": "Ending demand plan",
+    "value": 1634102057.57,
+    "base": 0.0,
+    "end": 1634102057.57,
+    "kind": "total"
+   }
+  ],
+  "net_movement": -13481154.88,
+  "residual": 0.0,
+  "reconciles": true,
+  "by_bu": [
+   {
+    "bu_code": "JR",
+    "label": "Joint Replacement",
+    "START": 851437440.44,
+    "ACTUALIZATION": -3102500.63,
+    "BASE_REVISION": -4674024.6,
+    "NPI_REVISION": 77190.23,
+    "OTHER_ADJUSTMENTS": 0.0,
+    "END": 843738105.44,
+    "net_movement": -7699335.0
+   },
+   {
+    "bu_code": "TE",
+    "label": "Trauma & Extremities",
+    "START": 365853891.41,
+    "ACTUALIZATION": 406353.51,
+    "BASE_REVISION": -1767261.22,
+    "NPI_REVISION": 137387.68,
+    "OTHER_ADJUSTMENTS": 0.0,
+    "END": 364630371.38,
+    "net_movement": -1223520.03
+   },
+   {
+    "bu_code": "INST",
+    "label": "Instruments",
+    "START": 430291880.6,
+    "ACTUALIZATION": -2016183.06,
+    "BASE_REVISION": -2542116.79,
+    "NPI_REVISION": 0.0,
+    "OTHER_ADJUSTMENTS": 0.0,
+    "END": 425733580.75,
+    "net_movement": -4558299.85
+   }
+  ],
+  "main_driver": "Base business revision",
+  "published_period": "2026-08",
+  "publish_run_id": "synthetic",
+  "published_at": "2026-12-01T00:00:00"
+ },
+ "note": null
+}

@@ -1,0 +1,143 @@
+bundle:
+  name: stryker-uc13-finance-demand
+
+variables:
+  app_name:
+    description: Databricks App name (fixed by the Stryker use-case brief)
+    default: stryker-uc13-finance-demand
+  catalog:
+    default: serverless_stable_bico5u_catalog
+  schema:
+    default: stryker_uc13_finance_demand
+  volume:
+    default: stryker_uc13_finance_demand_files
+  warehouse_id:
+    default: caa78c73ee203340
+  lakebase_project:
+    default: projects/stryker-demo
+  lakebase_branch:
+    default: projects/stryker-demo/branches/production
+  lakebase_database:
+    default: projects/stryker-demo/branches/production/databases/databricks-postgres
+  lakebase_endpoint:
+    default: projects/stryker-demo/branches/production/endpoints/primary
+  bootstrap_admins:
+    description: Deployer becomes the bootstrap admin (resolved from the CLI identity at deploy time)
+    default: ${workspace.current_user.userName}
+
+sync:
+  include:
+    - app/static/**
+  exclude:
+    - frontend/node_modules/**
+    - frontend/dist/**
+    - .venv/**
+    - docs/screenshots/**
+    - "**/__pycache__/**"
+
+resources:
+  jobs:
+    publish:
+      name: ${var.app_name}-publish
+      description: >-
+        UC-13 downstream processing (§11): land the validated finance pack, conform every dataset through the
+        approved mappings, rebuild gold and run the §10 DQ / reconciliation checks. Gold is written only when no
+        critical check fails (last good data retained). Idempotent; triggered by the app after validation.
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED   # a Finance user waits on the publish after upload
+      tags:
+        aidevkit_project: ai-dev-kit
+        app: stryker-uc13-finance-demand
+      parameters:
+        - name: manifest_path
+          default: "/Volumes/${var.catalog}/${var.schema}/${var.volume}/manifests/baseline.json"
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "3"
+            dependencies:
+              - openpyxl==3.1.5
+      tasks:
+        - task_key: land_finance_pack
+          environment_key: default
+          max_retries: 1
+          min_retry_interval_millis: 15000
+          spark_python_task:
+            python_file: ./jobs/publish_job.py
+            parameters: ["--step", "land", "--manifest", "{{job.parameters.manifest_path}}", "--run-id", "{{job.run_id}}",
+                         "--catalog", "${var.catalog}", "--schema", "${var.schema}", "--root", "${workspace.file_path}"]
+        - task_key: conform_build_check
+          depends_on:
+            - task_key: land_finance_pack
+          environment_key: default
+          max_retries: 1
+          min_retry_interval_millis: 15000
+          spark_python_task:
+            python_file: ./jobs/publish_job.py
+            parameters: ["--step", "build", "--manifest", "{{job.parameters.manifest_path}}", "--run-id", "{{job.run_id}}",
+                         "--catalog", "${var.catalog}", "--schema", "${var.schema}", "--root", "${workspace.file_path}"]
+        - task_key: record_outcome
+          depends_on:
+            - task_key: conform_build_check
+          run_if: ALL_DONE
+          environment_key: default
+          spark_python_task:
+            python_file: ./jobs/publish_job.py
+            parameters: ["--step", "record", "--manifest", "{{job.parameters.manifest_path}}", "--run-id", "{{job.run_id}}",
+                         "--catalog", "${var.catalog}", "--schema", "${var.schema}", "--root", "${workspace.file_path}"]
+
+  apps:
+    uc13:
+      name: ${var.app_name}
+      description: "Stryker UC-13 Unified Finance, Operations & Demand Planning Intelligence Platform"
+      source_code_path: ./app
+      config:
+        command: ["python", "app.py"]
+        env:
+          - name: APP_NAME
+            value: ${var.app_name}
+          - name: UC_CATALOG
+            value: ${var.catalog}
+          - name: UC_SCHEMA
+            value: ${var.schema}
+          - name: UC_VOLUME
+            value: ${var.volume}
+          - name: WAREHOUSE_ID
+            value_from: sql-warehouse
+          - name: PUBLISH_JOB_ID
+            value_from: publish-job
+          - name: LAKEBASE_PROJECT
+            value: ${var.lakebase_project}
+          - name: LAKEBASE_BRANCH
+            value: ${var.lakebase_branch}
+          - name: LAKEBASE_ENDPOINT
+            value: ${var.lakebase_endpoint}
+          - name: PG_DATABASE
+            value: databricks_postgres
+          - name: PG_SCHEMA
+            value: ${var.schema}
+          - name: BOOTSTRAP_ADMINS
+            value: ${var.bootstrap_admins}
+      resources:
+        - name: sql-warehouse
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+        - name: publish-job
+          job:
+            id: ${resources.jobs.publish.id}
+            permission: CAN_MANAGE_RUN
+        - name: postgres
+          postgres:
+            branch: ${var.lakebase_branch}
+            database: ${var.lakebase_database}
+            permission: CAN_CONNECT_AND_CREATE
+
+targets:
+  dev:
+    default: true
+    workspace:
+      host: https://fevm-serverless-stable-bico5u.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}

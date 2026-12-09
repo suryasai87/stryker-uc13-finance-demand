@@ -1,0 +1,28 @@
+{
+ "source": "lakebase",
+ "data": {
+  "assignments": [
+   {
+    "user_email": "deployer@example.com",
+    "role": "REPORTING_ADMIN",
+    "granted_by": "bootstrap",
+    "granted_at": "2026-12-09T09:13:12.479485+00:00"
+   }
+  ],
+  "audit": [
+   {
+    "audit_id": 1,
+    "at": "2026-12-09T09:13:12.479516+00:00",
+    "actor": "system",
+    "action": "BOOTSTRAP",
+    "user_email": "deployer@example.com",
+    "role": "REPORTING_ADMIN",
+    "reason": "Deployer / app creator becomes the bootstrap admin"
+   }
+  ],
+  "bootstrap_admins": [
+   "deployer@example.com"
+  ]
+ },
+ "note": null
+}
